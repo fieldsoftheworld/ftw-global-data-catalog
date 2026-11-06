@@ -92,7 +92,7 @@ python3 tools/upload_data.py [--confirm]    # staged data files
 ## Conformance
 Portolan **v0.2.0** (schema URI on every catalog/collection; absolute `self` on the
 published root; `file:size` + multihash `1220…` `file:checksum` on every asset). Validated
-by `rashid>=0.1.8,<0.2.0` — installed in `.venv/` (with stac-check + pyflakes). Never
+by `rashid>=0.1.8,<0.2.0` — install into `.venv/` (with stac-check + pyflakes). Never
 widen `ACCEPTED` in `tests/test_portolan_conformance.py` without a row in
 `docs/conformance.md`.
 
@@ -101,11 +101,17 @@ The two index gates (`tests/test_indexes.py`, `tests/test_raster_index_lite.py`)
 installs. Without them each gate prints one `skip` line and exits 0, so the metadata gates
 still run in a checkout that has only rashid.
 
-## Rails cluster (account `bgtj-tgirails`)
-Claude runs on the **login node** (compute nodes lack internet) and drives Slurm via
-`sbatch`/`squeue`/`sacct` + log tailing. Partitions `cpu` (512G/2TB) and `cpu_amd`
-(~256G). `TMPDIR` on `/u`, never `/tmp` (tmpfs, counts against the job cgroup).
-tylertoo built on-cluster at `~/tylertoo-src`; python venv `~/ftw-us-tiles/venv`
-(duckdb, gpio, pmtiles, shapely, pyproj); aws CLI at `/u/cholmes/micromamba/envs/ftw/bin`.
-DuckDB over the bucket: `https://data.source.coop/...` URLs (s3:// hangs), browser-like
-User-Agent for the list API, `SET http_retries=20`.
+## Rails cluster (accounts `bjey-tgirails`, `bgtj-tgirails`)
+Claude runs on the **login node** and drives Slurm via `sbatch`/`squeue`/`sacct` + log
+tailing. Light checks (squeue, log greps, quick counts) are fine on the login node; downloads,
+env builds and anything heavy go in jobs. Compute nodes have outbound internet.
+- Accounts: `bjey-tgirails` (project storage `/projects/bjey`, more space; the 2026-11 RAILS
+  COG inference runs here) and `bgtj-tgirails` (`/projects/bgtj`).
+- Partitions: `cpu` (rails01-06, 192 cores, 512G+) and `cpu_amd` (rails07-15, 112-128
+  cores, ~256G); `gpu` (rails04-06, 8x H100 80GB) and `gpu_a100` (rails07-15, 2x A100 80GB).
+  The CPU and GPU partitions share physical nodes, so a node drain blocks both.
+- `TMPDIR` on `/u` or `/projects`, never `/tmp` (tmpfs, counts against the job cgroup).
+- Tools under `/u/cholmes` (tylertoo-src, ftw-us-tiles venv, micromamba envs) are not readable
+  by other users; build your own. aws CLI v2 is installable per user (e.g. `~/.local/bin/aws`).
+- DuckDB over the bucket: `https://data.source.coop/...` URLs (`s3://` hangs on compute
+  nodes), browser-like User-Agent for the list API, `SET http_retries=20`.
