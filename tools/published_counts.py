@@ -39,8 +39,7 @@ def summary(counts, updated_years, checked_date):
         "2017 and 2019 retain their historical releases. These are field-year "
         "records, not unique physical fields across years. Counts sum `n_parcels` "
         "once per zone file in [the published vector index]"
-        "(https://data.source.coop/ftw/global-data-2e/index/vector.parquet). "
-        "The separate high-latitude filtering correction has not been applied."
+        "(https://data.source.coop/ftw/global-data-2e/index/vector.parquet)."
     )
 
 

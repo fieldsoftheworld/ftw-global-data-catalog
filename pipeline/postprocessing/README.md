@@ -1,9 +1,9 @@
 # Polygon postprocessing
 
-For the updated 2018 and 2020–2025 release, use the
-[production pipeline guide](../../docs/production-pipeline.md): select the explicit
-R10/H100 extraction recipe, apply cross-zone IO filtering before simplification,
-then use Coarsen 0.5.0 with `raster_pixel_size=2.5`. The chain below documents the
+For the updated 2018 and 2020–2025 release, select
+`FTW_OUTLINE_RECIPE=prob10-holes100-v1` for extraction, run
+[`io_crop_filter.py`](io_crop_filter.py) before simplification, then use
+Coarsen 0.5.0 with `raster_pixel_size=2.5` and a 5 m tolerance. The chain below documents the
 historical recipe; its AWS/SLURM orchestration does not insert the IO stage.
 
 This directory turns the 2.5 m field/boundary probability COGs that inference writes

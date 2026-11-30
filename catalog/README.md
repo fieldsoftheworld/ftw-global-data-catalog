@@ -3,7 +3,7 @@
 # Fields of the World — Global Data (2nd Edition)
 
 <!-- published-counts -->
-Published inventory checked 2026-11-30: **1,752,054,895 predicted field-boundary records** across 2017–2025. The updated releases (2018 and 2020–2025) contain **1,489,568,082 records**; 2017 and 2019 retain their historical releases. These are field-year records, not unique physical fields across years. Counts sum `n_parcels` once per zone file in [the published vector index](https://data.source.coop/ftw/global-data-2e/index/vector.parquet). The separate high-latitude filtering correction has not been applied.
+Published inventory checked 2026-11-30: **1,752,054,895 predicted field-boundary records** across 2017–2025. The updated releases (2018 and 2020–2025) contain **1,489,568,082 records**; 2017 and 2019 retain their historical releases. These are field-year records, not unique physical fields across years. Counts sum `n_parcels` once per zone file in [the published vector index](https://data.source.coop/ftw/global-data-2e/index/vector.parquet).
 <!-- /published-counts -->
 
 The 2018, 2020, 2021, 2022, 2023, 2024 and 2025 collections use the updated processing documented in their year collections. Other year links retain historical published collections; they do not imply completion of the updated recipe for those years. Consult each collection for its provenance, footprint and asset inventory.

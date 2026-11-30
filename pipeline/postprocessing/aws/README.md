@@ -1,6 +1,6 @@
 # Postprocessing on AWS
 
-This is the historical chain. The [production port guide](../../../docs/production-pipeline.md)
+This is the historical chain. The [postprocessing README](../README.md)
 documents the explicit R10/H100 extraction recipe and cross-zone IO stage needed
 before raster-aware simplification. Do not run this chain unchanged as a reproduction
 of the corrected 2018/2020–2025 release. Production fleet controllers remain in
