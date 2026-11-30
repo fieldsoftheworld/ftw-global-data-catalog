@@ -1,10 +1,10 @@
 # FTW Global (2nd Edition) — Vector field boundaries
 
 <!-- published-counts -->
-Published inventory checked 2026-11-30: **1,752,054,895 predicted field-boundary records** across 2017–2025. The updated releases (2018 and 2020–2025) contain **1,489,568,082 records**; 2017 and 2019 retain their historical releases. These are field-year records, not unique physical fields across years. Counts sum `n_parcels` once per zone file in [the published vector index](https://data.source.coop/ftw/global-data-2e/index/vector.parquet).
+As of 2026-11-30, the published vector index lists **1,752,054,895 predicted field boundaries** for 2017–2025. The updated releases (2018 and 2020–2025) hold **1,489,568,082** of them. Each year is counted separately, so a field mapped in several years appears once per year. The totals sum `n_parcels` over every zone file in [the published vector index](https://data.source.coop/ftw/global-data-2e/index/vector.parquet).
 <!-- /published-counts -->
 
-The 2018, 2020, 2021, 2022, 2023, 2024 and 2025 collections use the updated processing documented in their year collections. Other year links retain historical published collections; they do not imply completion of the updated recipe for those years. Consult each collection for its provenance, footprint and asset inventory.
+The 2018 and 2020–2025 collections use the updated processing that each year collection documents. The 2017 and 2019 collections are still the earlier release. Each collection lists its own provenance, footprint and assets.
 
 Per-year collections of predicted agricultural field boundaries as per-UTM-zone GeoParquet. Part of [Fields of the World](https://fieldsofthe.world).
 
@@ -26,7 +26,7 @@ Data license: [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 | [2024](./2024/collection.json) | Updated | 14,593 | 201,675,641 |
 | [2025](./2025/collection.json) | Updated | 14,590 | 222,161,934 |
 
-For 2018, 2020, 2021, 2022, 2023, 2024 and 2025, extraction uses a minimum mean field probability of 0.10, fills enclosed holes strictly smaller than 100 m², and uses a minimum area of 900 m². Independent crop filtering evaluates polygons with finite area from 900 through 5,000,000 m² against the union of native cropland observations from 2017, 2020 and 2024, removing polygons with less than 5% overlap. Unknown or incomplete coverage, nonfinite areas and polygons outside that size interval are retained by this filtering stage. Downstream vector cleanup is documented separately in each vector collection; its 20 m² hole-cleanup description is distinct from extraction hole filling.
+For 2018 and 2020–2025, extraction keeps polygons with a mean field probability of at least 0.10 and an area of at least 900 m², and fills enclosed holes smaller than 100 m². A separate crop filter then compares each polygon with a finite area from 900 through 5,000,000 m² against the union of native Impact Observatory cropland observations from 2017, 2020 and 2024. The overlap covers the polygon's whole footprint, including any part in a neighboring UTM zone. The filter removes polygons with less than 5% overlap and keeps polygons with unknown or incomplete coverage, a nonfinite area, or an area outside that range. The later vector cleanup, documented in each vector collection, has its own 20 m² hole rule, which is separate from the hole filling at extraction.
 
 Each year is an independent prediction, so a parcel `id` carries no meaning across years; comparing years needs a spatial join.
 

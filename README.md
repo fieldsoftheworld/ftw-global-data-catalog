@@ -3,13 +3,13 @@
 The catalog metadata and the processing pipeline for the **Fields of the World
 (FTW) Global Data 2nd Edition**: 1,752,054,895 predicted agricultural field
 boundaries and 117,023 field/boundary-probability rasters, covering 2017
-through 2025 worldwide. Those totals are the sum over the catalog as
-published today: seven years (2018, 2020-2025) come from the re-processing
-run described in each year collection, and 2017 and 2019 are the earlier
+through 2025 worldwide. The totals sum the catalog as published on
+2026-11-30. Seven years (2018 and 2020–2025) come from the re-processing run
+described in each year collection, and 2017 and 2019 come from the earlier
 run.
 
 Its root catalog is titled **Fields of the World — Global Data** and is the
-single entry point for FTW global field-boundary data: the collections in this
+single entry point for FTW global field-boundary data. The collections in this
 repository are the 2nd Edition, and the 1st Edition
 ([fieldsoftheworld/ftw-data-catalog](https://github.com/fieldsoftheworld/ftw-data-catalog),
 published at `ftw/global-data/first-edition`) is linked from the root as a

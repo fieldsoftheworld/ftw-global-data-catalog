@@ -3,10 +3,10 @@
 # Fields of the World — Global Data (2nd Edition)
 
 <!-- published-counts -->
-Published inventory checked 2026-11-30: **1,752,054,895 predicted field-boundary records** across 2017–2025. The updated releases (2018 and 2020–2025) contain **1,489,568,082 records**; 2017 and 2019 retain their historical releases. These are field-year records, not unique physical fields across years. Counts sum `n_parcels` once per zone file in [the published vector index](https://data.source.coop/ftw/global-data-2e/index/vector.parquet).
+As of 2026-11-30, the published vector index lists **1,752,054,895 predicted field boundaries** for 2017–2025. The updated releases (2018 and 2020–2025) hold **1,489,568,082** of them. Each year is counted separately, so a field mapped in several years appears once per year. The totals sum `n_parcels` over every zone file in [the published vector index](https://data.source.coop/ftw/global-data-2e/index/vector.parquet).
 <!-- /published-counts -->
 
-The 2018, 2020, 2021, 2022, 2023, 2024 and 2025 collections use the updated processing documented in their year collections. Other year links retain historical published collections; they do not imply completion of the updated recipe for those years. Consult each collection for its provenance, footprint and asset inventory.
+The 2018 and 2020–2025 collections use the updated processing that each year collection documents. The 2017 and 2019 collections are still the earlier release. Each collection lists its own provenance, footprint and assets.
 
 Fields of the World global field-boundary predictions, organized by year as GeoParquet vectors and probability COGs.
 Both derive from the [TGE Labs Sentinel-2 quarterly cloudless mosaics](https://source.coop/tge-labs/sentinel-2-quarterly-cloudless-mosaics/), and both are part of [Fields of the World](https://fieldsofthe.world).

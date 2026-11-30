@@ -1,6 +1,6 @@
 # FTW Global (2nd Edition) — Field & boundary probability rasters
 
-The 2018, 2020, 2021, 2022, 2023, 2024 and 2025 collections use the updated processing documented in their year collections. Other year links retain historical published collections; they do not imply completion of the updated recipe for those years. Consult each collection for its provenance, footprint and asset inventory.
+The 2018 and 2020–2025 collections use the updated processing that each year collection documents. The 2017 and 2019 collections are still the earlier release. Each collection lists its own provenance, footprint and assets.
 
 Per-year collections of 2.5 m field/boundary probability COGs, derived from Sentinel-2 imagery. Part of [Fields of the World](https://fieldsofthe.world).
 

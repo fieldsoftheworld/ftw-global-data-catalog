@@ -365,11 +365,12 @@ HTTP at all reads the suffix and nothing else — `.thumb.png` is in
 
 ### STAC extension validation
 
-The draft-07 dialect crash tracked in
-[stac-check#159](https://github.com/stac-utils/stac-check/issues/159) was fixed
-upstream on November 27, 2026. The temporary exemption has been removed;
-every schema validation error now fails the gate. Missing stac-check also fails.
-CI continues to install the current validator.
+stac-check used to crash on every object that declares the Portolan profile
+schema, because stac-validator ignored the schema's draft-07 dialect
+([stac-check#159](https://github.com/stac-utils/stac-check/issues/159)).
+The fix shipped upstream on November 27, 2026, and we removed the exemption, so
+every schema validation error now fails the gate, as does a missing stac-check.
+CI installs stac-check unpinned.
 
 ### portolan check --live HEADed partition-glob asset hrefs literally (closed)
 

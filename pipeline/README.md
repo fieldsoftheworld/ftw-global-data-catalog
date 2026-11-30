@@ -8,11 +8,12 @@ GeoParquet, and 117,023 field/boundary-probability COGs at 2.5 m, both covering
 and the repository around this directory is
 [fieldsoftheworld/ftw-global-data-catalog](https://github.com/fieldsoftheworld/ftw-global-data-catalog).
 
-For the updated extraction, filtering and simplification settings, see
-[polygon postprocessing](postprocessing/README.md).
-The stage descriptions below retain the original pipeline: their October recipe,
-keep-list claims and launch chains do not by themselves reproduce the corrected
-2018 and 2020–2025 releases. The added IO stage must run before simplification.
+The stage descriptions below cover the original October pipeline. Its recipe,
+keep lists and launch chains do not on their own reproduce the corrected 2018
+and 2020–2025 releases.
+[Polygon postprocessing](postprocessing/README.md) gives the updated extraction,
+filtering and simplification settings, including the Impact Observatory (IO)
+crop filter that must run before simplification.
 
 Five stages run in order. Each writes files the next one reads, so a stage can
 be rerun on its own once its inputs exist.
