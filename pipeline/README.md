@@ -8,6 +8,13 @@ GeoParquet, and 117,023 field/boundary-probability COGs at 2.5 m, both covering
 and the repository around this directory is
 [fieldsoftheworld/ftw-global-data-catalog](https://github.com/fieldsoftheworld/ftw-global-data-catalog).
 
+For the corrected November releases, use the
+[current production guide](../docs/production-pipeline.md) and
+[remaining integration checklist](../docs/production-port-backlog.md).
+The stage descriptions below retain the original pipeline: their October recipe,
+keep-list claims and launch chains do not by themselves reproduce the corrected
+2018 and 2020–2025 releases. The added IO stage must run before simplification.
+
 Five stages run in order. Each writes files the next one reads, so a stage can
 be rerun on its own once its inputs exist.
 
