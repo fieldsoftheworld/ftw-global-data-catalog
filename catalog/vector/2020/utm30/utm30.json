@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220f7f1162f90ebbb57c6398751106cfe1bd476f0a429b875a123ea20e80cbd3210",
-      "file:size": 5896467026,
+      "file:checksum": "12200467909e7597ad383d6337f5b3ef50093708515f9158383d88410406ea9a3d54",
+      "file:size": 5844481025,
       "href": "../zone=30/utm30.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 30 — 2020 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2020 collection: 9,041,444 predicted field parcels in UTM zone 30, WGS 84, 5.5 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2020 collection: 8,919,492 predicted field parcels in UTM zone 30, WGS 84, 5.4 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
     -6.008806684370773,
     -15.943422038829905,
-    0.9145599322291578,
+    0.8240958297878168,
     60.76433449212948
   ],
   "collection": "ftw-s2-2020",
@@ -29,11 +29,11 @@
     "coordinates": [
       [
         [
-          0.9145599322291578,
+          0.8240958297878168,
           -15.943422038829905
         ],
         [
-          0.9145599322291578,
+          0.8240958297878168,
           60.76433449212948
         ],
         [
@@ -45,7 +45,7 @@
           -15.943422038829905
         ],
         [
-          0.9145599322291578,
+          0.8240958297878168,
           -15.943422038829905
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2020-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 30 for 2020: 9,041,444 parcels, 234,088 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 30 for 2020: 8,919,492 parcels, 232,644 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2020-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2020-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 9041444,
+    "table:row_count": 8919492,
     "title": "UTM zone 30 — 2020 field boundaries"
   },
   "stac_extensions": [

@@ -1,49 +1,49 @@
 {
   "assets": {
     "cells-a5r7": {
-      "file:checksum": "1220554cdc14e2282de9862ed5550ba390e4b0b697ea244e78ca176866c48d10826b",
-      "file:size": 2200247,
+      "file:checksum": "1220ab051afd55439b7c5b7eefe265f0ec1ff52689e5ad10763e398240f23937bb6e",
+      "file:size": 2144770,
       "href": "./cells_a5r7_2024.parquet",
       "roles": [
         "data"
       ],
-      "type": "application/vnd.apache.parquet",
       "title": "A5 r7 cell aggregates 2024 (GeoParquet)",
-      "description": "Per-cell count, area_ha, avg_score, pct_covered — the z0–8 exploration layer, also useful for analysis."
+      "description": "Per-cell count, area_ha, avg_score, pct_covered — the z0–8 exploration layer, also useful for analysis.",
+      "type": "application/vnd.apache.parquet"
     },
     "cells-pmtiles": {
-      "file:checksum": "12209afd9361bc9060f1c4a6fd7097529dc3f86b9219ceec400bf791e4721fdcd4fe",
-      "file:size": 134557633,
+      "file:checksum": "1220e77af31024e648dfceeaabe24a8329b79b16361e6f756675e28f3abb7d8be2de",
+      "file:size": 130081201,
       "href": "./cells-2024.pmtiles",
       "roles": [
         "visual"
       ],
-      "type": "application/vnd.pmtiles",
       "title": "A5 cell aggregates 2024, one resolution per zoom (PMTiles)",
-      "description": "A5 cells for drawing the year at global scale, with one resolution per zoom: r4 at the globe to r11 at zoom 7. Each cell carries count, area_ha, avg_score, pct_covered and density (fields per 1,000 km²)."
+      "description": "A5 cells for drawing the year at global scale, with one resolution per zoom: r4 at the globe to r11 at zoom 7. Each cell carries count, area_ha, avg_score, pct_covered and density (fields per 1,000 km²).",
+      "type": "application/vnd.pmtiles"
     },
     "mirror": {
-      "file:checksum": "12204d40fac08e7bd189ba46a4c983e541a4deeb06f329fe5160e4a45c896e1a7c40",
-      "file:size": 34727,
+      "file:checksum": "122005659b2c768e33cf8a0d8065434e1823294e6aaba41e42e6c5d29acf7ecdada3",
+      "file:size": 37646,
       "href": "./items.parquet",
       "roles": [
         "collection-mirror",
         "metadata"
       ],
-      "type": "application/vnd.apache.parquet",
       "title": "STAC GeoParquet mirror of the items",
-      "description": "All item metadata in one stac-geoparquet file, for bulk queries. Derived from the items; the item JSON stays normative."
+      "description": "All item metadata in one stac-geoparquet file, for bulk queries. Derived from the items; the item JSON stays normative.",
+      "type": "application/vnd.apache.parquet"
     },
     "pmtiles": {
-      "file:checksum": "1220e14489a1a07eae3bbb64116ce9f488f6c98dc3dcf7a4d9245b1dd59f4605c1ca",
-      "file:size": 38659534983,
+      "file:checksum": "12204fcdecb7feb9e77ad83510ff4ce28fd4079d8196985e00dae6dba7399ba13386",
+      "file:size": 38123317556,
       "href": "./fields-2024.pmtiles",
       "roles": [
         "visual"
       ],
-      "type": "application/vnd.pmtiles",
       "title": "Fields 2024 — A5 r7 cells z0–8 → field polygons z9–13 (PMTiles)",
-      "description": "The year as vector tiles for web maps: A5 r7 cell aggregates from z0 to z8, handing over to the field polygons themselves from z9 to z13. Layers `cells` and `fields`; draw it with one of the `style` assets."
+      "description": "The year as vector tiles for web maps: A5 r7 cell aggregates from z0 to z8, handing over to the field polygons themselves from z9 to z13. Layers `cells` and `fields`; draw it with one of the `style` assets.",
+      "type": "application/vnd.pmtiles"
     },
     "styles/avg-size": {
       "file:checksum": "1220eef92fb826c48567b553c9e46aa3717f0daa94ef8aa9eabe0c99a284e56cb7e3",
@@ -52,9 +52,9 @@
       "roles": [
         "style"
       ],
-      "type": "application/vnd.mapbox.style+json",
       "title": "Mean field size (A5 r7 → fields) (2024)",
-      "description": "MapLibre GL style (spec v8) over this year's PMTiles. Mean field size per A5 r7 cell (hectares, stepped bins) at z0–8; from z9 each 2024 field polygon is colored by its own size on the same bins."
+      "description": "MapLibre GL style (spec v8) over this year's PMTiles. Mean field size per A5 r7 cell (hectares, stepped bins) at z0–8; from z9 each 2024 field polygon is colored by its own size on the same bins.",
+      "type": "application/vnd.mapbox.style+json"
     },
     "styles/count": {
       "file:checksum": "1220a855937845bb3a8cd4480f48001b6ce7bfed6a7e8aa24fd8a9451f768f7db029",
@@ -63,9 +63,9 @@
       "roles": [
         "style"
       ],
-      "type": "application/vnd.mapbox.style+json",
       "title": "Field count (A5 r7 → fields) (2024)",
-      "description": "MapLibre GL style (spec v8) over this year's PMTiles. Fields per A5 r7 cell at z0–8 (stepped bins), handing over to the actual 2024 field polygons from z9."
+      "description": "MapLibre GL style (spec v8) over this year's PMTiles. Fields per A5 r7 cell at z0–8 (stepped bins), handing over to the actual 2024 field polygons from z9.",
+      "type": "application/vnd.mapbox.style+json"
     },
     "styles/coverage": {
       "file:checksum": "122067a429445816ae53bb1efd5ec84520bd22728bbebcddce01192c11fe7e13919a",
@@ -75,9 +75,9 @@
         "style",
         "default"
       ],
-      "type": "application/vnd.mapbox.style+json",
       "title": "Field coverage (A5 r7 → fields) (2024) — default",
-      "description": "MapLibre GL style (spec v8) over this year's PMTiles. Percent of each A5 r7 cell covered by 2024 fields at z0–8, handing over to the actual field polygons from z9."
+      "description": "MapLibre GL style (spec v8) over this year's PMTiles. Percent of each A5 r7 cell covered by 2024 fields at z0–8, handing over to the actual field polygons from z9.",
+      "type": "application/vnd.mapbox.style+json"
     },
     "styles/field-prob": {
       "file:checksum": "1220000860cf6cc0adc4cd42a2e91d237755b83dbb13d23234503f6f2c1d540baa6e",
@@ -86,13 +86,13 @@
       "roles": [
         "style"
       ],
-      "type": "application/vnd.mapbox.style+json",
       "title": "Field probability (A5 r7 → fields) (2024)",
-      "description": "MapLibre GL style (spec v8) over this year's PMTiles. Mean parcel score (model field probability × 100) per A5 r7 cell at z0–8; from z9 each 2024 field polygon is colored by its own score on the same bins."
+      "description": "MapLibre GL style (spec v8) over this year's PMTiles. Mean parcel score (model field probability × 100) per A5 r7 cell at z0–8; from z9 each 2024 field polygon is colored by its own score on the same bins.",
+      "type": "application/vnd.mapbox.style+json"
     },
     "thumbnail": {
-      "file:checksum": "1220eac428f87c32f7480a694663d14b10849ba03e7cb7a7d312e872ce713587b012",
-      "file:size": 256649,
+      "file:checksum": "1220da956772ccbe597103a05ada316feda495922cfc9e4dc91349cbba6f1528795e",
+      "file:size": 248925,
       "href": "./thumbnail.png",
       "roles": [
         "thumbnail"
@@ -102,95 +102,95 @@
       "type": "image/png"
     },
     "webcells-a5r10": {
-      "file:checksum": "12204fed4feadbdc9f5e59aed7458f44b11d3bae06dd6524a4ddc521d475c44a1920",
-      "file:size": 61053098,
+      "file:checksum": "12207a6f0098b4282e4876ecda1be2da7affa309a0acf0049e9bf5990b02d0319582",
+      "file:size": 58852842,
       "href": "./webcells/cells_a5r10_2024.parquet",
       "roles": [
         "data"
       ],
-      "type": "application/vnd.apache.parquet",
       "title": "A5 r10 cell aggregates 2024 (GeoParquet)",
-      "description": "One A5 resolution of the 2024 cell aggregates, r10, bucketed straight from the parcel centroids. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 6 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`."
+      "description": "One A5 resolution of the 2024 cell aggregates, r10, bucketed straight from the parcel centroids. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 6 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`.",
+      "type": "application/vnd.apache.parquet"
     },
     "webcells-a5r11": {
-      "file:checksum": "122092b7261bec0ea617a00ea108a9dfe7db1e05f627081b657022f730916ee97d6c",
-      "file:size": 175782688,
+      "file:checksum": "12200de2c548735597306f6fc4a6a237bec0edda3fbda675dbefc7be2bc8a0c0776e",
+      "file:size": 169736927,
       "href": "./webcells/cells_a5r11_2024.parquet",
       "roles": [
         "data"
       ],
-      "type": "application/vnd.apache.parquet",
       "title": "A5 r11 cell aggregates 2024 (GeoParquet)",
-      "description": "One A5 resolution of the 2024 cell aggregates, r11, bucketed straight from the parcel centroids. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 7 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`."
+      "description": "One A5 resolution of the 2024 cell aggregates, r11, bucketed straight from the parcel centroids. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 7 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`.",
+      "type": "application/vnd.apache.parquet"
     },
     "webcells-a5r4": {
-      "file:checksum": "122082bc063961b1a774e03ece959a755a75a472f4c8066adf840ef80d9b06a5bb46",
-      "file:size": 228570,
+      "file:checksum": "1220c775d56c3623c1d554c85865c9bd23eac2ade10ae64ba423ec72aacbef354c6e",
+      "file:size": 228094,
       "href": "./webcells/cells_a5r4_2024.parquet",
       "roles": [
         "data"
       ],
-      "type": "application/vnd.apache.parquet",
       "title": "A5 r4 cell aggregates 2024 (GeoParquet)",
-      "description": "One A5 resolution of the 2024 cell aggregates, r4, bucketed from the centres of the r7 cells, because A5's hierarchy is not geometrically nested. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 0 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`."
+      "description": "One A5 resolution of the 2024 cell aggregates, r4, bucketed from the centres of the r7 cells, because A5's hierarchy is not geometrically nested. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 0 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`.",
+      "type": "application/vnd.apache.parquet"
     },
     "webcells-a5r5": {
-      "file:checksum": "12206369a4c301761abc04ab3a2867c05bb81e8e4551d9c53ca417a730d9c5d38344",
-      "file:size": 398362,
+      "file:checksum": "1220189c409edb188e278916bb2e84b6fd363b1a1708fda5ab808363fe84dd3b402b",
+      "file:size": 393058,
       "href": "./webcells/cells_a5r5_2024.parquet",
       "roles": [
         "data"
       ],
-      "type": "application/vnd.apache.parquet",
       "title": "A5 r5 cell aggregates 2024 (GeoParquet)",
-      "description": "One A5 resolution of the 2024 cell aggregates, r5, bucketed from the centres of the r7 cells, because A5's hierarchy is not geometrically nested. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 1 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`."
+      "description": "One A5 resolution of the 2024 cell aggregates, r5, bucketed from the centres of the r7 cells, because A5's hierarchy is not geometrically nested. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 1 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`.",
+      "type": "application/vnd.apache.parquet"
     },
     "webcells-a5r6": {
-      "file:checksum": "12204ce44b23682ccda32eb7b36a66100c5c2437c7024b2a3a86ab82cb3f9e3cd40b",
-      "file:size": 704769,
+      "file:checksum": "122081489704de8a19a13ddba2a0dea945af899bea9a2971bffbc96bdf904b4e2823",
+      "file:size": 688652,
       "href": "./webcells/cells_a5r6_2024.parquet",
       "roles": [
         "data"
       ],
-      "type": "application/vnd.apache.parquet",
       "title": "A5 r6 cell aggregates 2024 (GeoParquet)",
-      "description": "One A5 resolution of the 2024 cell aggregates, r6, bucketed from the centres of the r7 cells, because A5's hierarchy is not geometrically nested. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 2 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`."
+      "description": "One A5 resolution of the 2024 cell aggregates, r6, bucketed from the centres of the r7 cells, because A5's hierarchy is not geometrically nested. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 2 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`.",
+      "type": "application/vnd.apache.parquet"
     },
     "webcells-a5r7": {
-      "file:checksum": "1220fa0aafe5ed89d5b326e0f0b6e0e8cef30f13dc94d2a30a7e5bf56cf5a2bd2c4a",
-      "file:size": 2333701,
+      "file:checksum": "12209765b11726ba45cf3f723fe2ac71dba4b0c74fac6a7a3d60ab89597f26623255",
+      "file:size": 2273369,
       "href": "./webcells/cells_a5r7_2024.parquet",
       "roles": [
         "data"
       ],
-      "type": "application/vnd.apache.parquet",
       "title": "A5 r7 cell aggregates 2024 (GeoParquet)",
-      "description": "One A5 resolution of the 2024 cell aggregates, r7, bucketed straight from the parcel centroids. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 3 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`."
+      "description": "One A5 resolution of the 2024 cell aggregates, r7, bucketed straight from the parcel centroids. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 3 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`.",
+      "type": "application/vnd.apache.parquet"
     },
     "webcells-a5r8": {
-      "file:checksum": "12204d5f3ca17304d8a16d5a8f22df7bfc2e5f24868c16d444b3e812eb41acff9cb2",
-      "file:size": 7309057,
+      "file:checksum": "12204b7f768ed3ac523fa9a5d4a248a091b053eafa0a99614ba66ee2c007b4d1c8da",
+      "file:size": 7081014,
       "href": "./webcells/cells_a5r8_2024.parquet",
       "roles": [
         "data"
       ],
-      "type": "application/vnd.apache.parquet",
       "title": "A5 r8 cell aggregates 2024 (GeoParquet)",
-      "description": "One A5 resolution of the 2024 cell aggregates, r8, bucketed straight from the parcel centroids. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 4 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`."
+      "description": "One A5 resolution of the 2024 cell aggregates, r8, bucketed straight from the parcel centroids. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 4 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`.",
+      "type": "application/vnd.apache.parquet"
     },
     "webcells-a5r9": {
-      "file:checksum": "122070495f21c506787154b4f34261239624eb7816e725f9ec5ecb669853368a13b4",
-      "file:size": 21340104,
+      "file:checksum": "122006d9e615ea1acecb6b0effeb334c2f764fc7366293e0f1b0649ef9713f35461c",
+      "file:size": 20541095,
       "href": "./webcells/cells_a5r9_2024.parquet",
       "roles": [
         "data"
       ],
-      "type": "application/vnd.apache.parquet",
       "title": "A5 r9 cell aggregates 2024 (GeoParquet)",
-      "description": "One A5 resolution of the 2024 cell aggregates, r9, bucketed straight from the parcel centroids. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 5 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`."
+      "description": "One A5 resolution of the 2024 cell aggregates, r9, bucketed straight from the parcel centroids. Columns `a5_cell`, `count`, `density` (fields per 1,000 km²), `area_ha`, `avg_score`, `pct_covered`, `geometry`. This is the layer drawn at zoom 5 of `cells-2024.pmtiles`; r7 is the same aggregate as `cells_a5r7_2024.parquet`.",
+      "type": "application/vnd.apache.parquet"
     }
   },
-  "description": "The extraction recipe uses mean field probability 0.10, fills enclosed holes strictly smaller than 100 m² and requires at least 900 m². Independent crop filtering evaluates parcels from 900 to 5,000,000 m² and removes those with less than 5% overlap with the native 2017/2020/2024 Impact Observatory crop union; unknown or incomplete observations and parcels outside those size bounds are retained by this filter. The embedded processing description below also records downstream vector cleanup, including its separate 20 m² hole rule. These stages have different purposes and thresholds.\n\nPredicted agricultural field boundaries for 2024: 204,629,903 parcels (7,059,257 km² of field area) in 60 per-UTM-zone GeoParquet files, 95.3 GiB total. Explore the year on the [interactive map](https://research.taylorgeospatial.org/global-ftw-2e/web/#year=2024), walk its metadata in the [Portolan browser](https://browser.portolan-sdi.org/#/external/data.source.coop/ftw/global-data-2e/vector/2024/collection.json), or download the files from [Source Cooperative](https://source.coop/ftw/global-data-2e). Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery.\n\n**How this was made.** Fields of The World (FTW) model on Sentinel-2 quarterly cloudless mosaics (CDSE sentinel-2-global-mosaics, 2024 Q1-Q4, 4 quarters x B04/B03/B02/B08), 2.5 m field/boundary probabilities, BoundaryVote instance post-processing (nbg-pb-h0.01-t0.5+R10+F10+G2+H100lt+A900+q1), 5 m coverage simplification, parcels > 5 km2 removed, parcels at least 70% Impact Observatory io-lulc 2024 water (inland water, aquaculture ponds, salt pans) removed, parcels with less than 50% of their area on OpenStreetMap land polygons (sea) removed, parcels and parts under 900 m2 removed, interior holes under 20 m2 filled. Attributes are for filtering. Source imagery: the [TGE Labs Sentinel-2 quarterly cloudless mosaics](https://source.coop/tge-labs/sentinel-2-quarterly-cloudless-mosaics/) (CDSE mirror). The full pipeline, from mosaic download to this file, is documented in [pipeline/README.md](https://github.com/fieldsoftheworld/ftw-global-data-catalog/blob/main/pipeline/README.md).\n\nThe schema follows [fiboa 0.3.0](https://fiboa.org/specification/v0.3.0/schema.yaml) and [vecorel 0.1.0](https://vecorel.org/specification/v0.1.0/schema.yaml): columns id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.\n\n**Reading all 60 partitions at once.** The glob is `s3://ftw/global-data-2e/vector/2024/zone=*/utm*.parquet` (`partition:glob`), served anonymously by the [Source Cooperative data proxy](https://docs.source.coop/data-proxy) at endpoint `data.source.coop` — same keys as the HTTPS URLs, no credentials and no region. Expanding a wildcard needs a listing, which plain HTTPS does not offer, so the `s3://` form is the one to paste into DuckDB, GDAL or fsspec; `storage:schemes` carries the endpoint and the path-style setting. In DuckDB: `CREATE SECRET (TYPE s3, PROVIDER config, ENDPOINT 'data.source.coop', URL_STYLE 'path');` then `SELECT zone, count(*) FROM read_parquet('s3://ftw/global-data-2e/vector/2024/zone=*/utm*.parquet', hive_partitioning=1) GROUP BY zone;` — `hive_partitioning=1` is what makes `zone` a column. One partition at a time is a plain HTTPS read of `https://data.source.coop/ftw/global-data-2e/vector/2024/zone=NN/utmNN.parquet`, and each partition is an item of this collection with its own size and checksum.",
+  "description": "Extraction uses mean field probability 0.10, fills enclosed holes strictly smaller than 100 m² and requires at least 900 m². Independent crop filtering evaluates parcels from 900 to 5,000,000 m² against the native 2017/2020/2024 Impact Observatory crop union. The corrected lookup covers each complete polygon footprint, including neighboring UTM zones. Parcels with less than 5% crop overlap are removed when coverage is known and complete; genuinely unknown or incomplete observations and parcels outside those size bounds are retained by this filter. Subsequent vector cleanup is a separate stage.\n\nPredicted agricultural field boundaries for 2024: 201,675,641 parcels (7,002,314 km² of field area) in 60 per-UTM-zone GeoParquet files, 94.3 GiB total. Explore the year on the [interactive map](https://research.taylorgeospatial.org/global-ftw-2e/web/#year=2024), walk its metadata in the [Portolan browser](https://browser.portolan-sdi.org/#/external/data.source.coop/ftw/global-data-2e/vector/2024/collection.json), or download the files from [Source Cooperative](https://source.coop/ftw/global-data-2e). Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery.\n\n**How this was made.** Fields of The World (FTW) model on Sentinel-2 quarterly cloudless mosaics (CDSE sentinel-2-global-mosaics, 2024 Q1-Q4, 4 quarters x B04/B03/B02/B08), 2.5 m field/boundary probabilities, BoundaryVote instance post-processing (nbg-pb-h0.01-t0.5+R10+F10+G2+H100lt+A900+q1), 5 m coverage simplification, parcels > 5 km2 removed, parcels at least 70% Impact Observatory io-lulc 2024 water (inland water, aquaculture ponds, salt pans) removed, parcels with less than 50% of their area on OpenStreetMap land polygons (sea) removed, parcels and parts under 900 m2 removed, interior holes under 20 m2 filled. Attributes are for filtering. Source imagery: the [TGE Labs Sentinel-2 quarterly cloudless mosaics](https://source.coop/tge-labs/sentinel-2-quarterly-cloudless-mosaics/) (CDSE mirror). The full pipeline, from mosaic download to this file, is documented in [pipeline/README.md](https://github.com/fieldsoftheworld/ftw-global-data-catalog/blob/main/pipeline/README.md).\n\nThe schema follows [fiboa 0.3.0](https://fiboa.org/specification/v0.3.0/schema.yaml) and [vecorel 0.1.0](https://vecorel.org/specification/v0.1.0/schema.yaml): columns id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.\n\n**Reading all 60 partitions at once.** The glob is `s3://ftw/global-data-2e/vector/2024/zone=*/utm*.parquet` (`partition:glob`), served anonymously by the [Source Cooperative data proxy](https://docs.source.coop/data-proxy) at endpoint `data.source.coop` — same keys as the HTTPS URLs, no credentials and no region. Expanding a wildcard needs a listing, which plain HTTPS does not offer, so the `s3://` form is the one to paste into DuckDB, GDAL or fsspec; `storage:schemes` carries the endpoint and the path-style setting. In DuckDB: `CREATE SECRET (TYPE s3, PROVIDER config, ENDPOINT 'data.source.coop', URL_STYLE 'path');` then `SELECT zone, count(*) FROM read_parquet('s3://ftw/global-data-2e/vector/2024/zone=*/utm*.parquet', hive_partitioning=1) GROUP BY zone;` — `hive_partitioning=1` is what makes `zone` a column. One partition at a time is a plain HTTPS read of `https://data.source.coop/ftw/global-data-2e/vector/2024/zone=NN/utmNN.parquet`, and each partition is an item of this collection with its own size and checksum.",
   "extent": {
     "spatial": {
       "bbox": [
@@ -198,7 +198,7 @@
           -176.5670822028334,
           -55.10820113081184,
           179.608197321317,
-          81.03687248416544
+          81.0311411246128
         ]
       ]
     },

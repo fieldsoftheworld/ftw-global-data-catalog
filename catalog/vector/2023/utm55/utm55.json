@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220e140df5988111c81558c77b11365f192c9c9d8f9decc27a8a76bc60cc2ef9bad",
-      "file:size": 839453352,
+      "file:checksum": "1220f6ce9e40672b5b3962d1aeac83e68ddc004ef1a9d76b50e7241c9a4ebc5f4798",
+      "file:size": 836817543,
       "href": "../zone=55/utm55.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 55 — 2023 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2023 collection: 936,068 predicted field parcels in UTM zone 55, WGS 84, 801 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2023 collection: 931,263 predicted field parcels in UTM zone 55, WGS 84, 798 MiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    143.1644587798415,
+    143.99196706505262,
     -43.43076233568083,
-    152.24270150865684,
+    151.4594609278195,
     71.97745633586726
   ],
   "collection": "ftw-s2-2023",
@@ -29,23 +29,23 @@
     "coordinates": [
       [
         [
-          152.24270150865684,
+          151.4594609278195,
           -43.43076233568083
         ],
         [
-          152.24270150865684,
+          151.4594609278195,
           71.97745633586726
         ],
         [
-          143.1644587798415,
+          143.99196706505262,
           71.97745633586726
         ],
         [
-          143.1644587798415,
+          143.99196706505262,
           -43.43076233568083
         ],
         [
-          152.24270150865684,
+          151.4594609278195,
           -43.43076233568083
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2023-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 55 for 2023: 936,068 parcels, 107,519 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 55 for 2023: 931,263 parcels, 107,301 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2023-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2023-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 936068,
+    "table:row_count": 931263,
     "title": "UTM zone 55 — 2023 field boundaries"
   },
   "stac_extensions": [

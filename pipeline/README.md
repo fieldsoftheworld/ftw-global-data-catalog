@@ -1,12 +1,19 @@
 # The FTW 2nd Edition processing pipeline
 
 This directory holds the code that turns Sentinel-2 imagery into the two
-products the catalog publishes: 1,773,302,757 field polygons as per-UTM-zone
+products the catalog publishes: 1,752,054,895 field polygons as per-UTM-zone
 GeoParquet, and 117,023 field/boundary-probability COGs at 2.5 m, both covering
 2017 through 2025. The published result is the
 [FTW Global Data 2nd Edition](https://source.coop/ftw/global-data-2e) catalog,
 and the repository around this directory is
 [fieldsoftheworld/ftw-global-data-catalog](https://github.com/fieldsoftheworld/ftw-global-data-catalog).
+
+The stage descriptions below cover the original October pipeline. Its recipe,
+keep lists and launch chains do not on their own reproduce the corrected 2018
+and 2020–2025 releases.
+[Polygon postprocessing](postprocessing/README.md) gives the updated extraction,
+filtering and simplification settings, including the Impact Observatory (IO)
+crop filter that must run before simplification.
 
 Five stages run in order. Each writes files the next one reads, so a stage can
 be rerun on its own once its inputs exist.

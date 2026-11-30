@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "12201043d62b2ce06e2e228abcf4128f4bb2f3b5d2ac235e3fedd6f4d1bf589caeff",
-      "file:size": 63587375,
+      "file:checksum": "12205e9385c742c776ec7b5d6a3c584c36e1ecdb57c09e21584a9f19cb62782b0c44",
+      "file:size": 59513007,
       "href": "../zone=58/utm58.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 58 — 2020 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2020 collection: 83,264 predicted field parcels in UTM zone 58, WGS 84, 61 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2020 collection: 74,843 predicted field parcels in UTM zone 58, WGS 84, 57 MiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    161.494321005533,
-    -46.59795294921452,
-    168.45835766546313,
+    161.50488967269837,
+    -46.586244402904946,
+    168.45244775588853,
     68.35747331791596
   ],
   "collection": "ftw-s2-2020",
@@ -29,24 +29,24 @@
     "coordinates": [
       [
         [
-          168.45835766546313,
-          -46.59795294921452
+          168.45244775588853,
+          -46.586244402904946
         ],
         [
-          168.45835766546313,
+          168.45244775588853,
           68.35747331791596
         ],
         [
-          161.494321005533,
+          161.50488967269837,
           68.35747331791596
         ],
         [
-          161.494321005533,
-          -46.59795294921452
+          161.50488967269837,
+          -46.586244402904946
         ],
         [
-          168.45835766546313,
-          -46.59795294921452
+          168.45244775588853,
+          -46.586244402904946
         ]
       ]
     ],
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2020-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 58 for 2020: 83,264 parcels, 3,200 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 58 for 2020: 74,843 parcels, 3,013 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2020-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2020-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 83264,
+    "table:row_count": 74843,
     "title": "UTM zone 58 — 2020 field boundaries"
   },
   "stac_extensions": [

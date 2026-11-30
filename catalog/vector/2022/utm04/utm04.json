@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "12208713ac5bd1b7007261556b0c8d48b3f489aab64e5543fea559392e2904c9c992",
-      "file:size": 2676864,
+      "file:checksum": "1220039a7bbd1aa387abd58283d8972d1d965c1ddf267bdbaa80ae7fdb63d539627e",
+      "file:size": 2044672,
       "href": "../zone=04/utm04.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 4 — 2022 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2022 collection: 5,542 predicted field parcels in UTM zone 4, WGS 84, 2.6 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2022 collection: 4,000 predicted field parcels in UTM zone 4, WGS 84, 1.9 MiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    -162.4569431417017,
+    -161.85989995430268,
     -18.95006613063069,
-    -155.11898756323166,
+    -155.87560355157123,
     67.55279494903347
   ],
   "collection": "ftw-s2-2022",
@@ -29,23 +29,23 @@
     "coordinates": [
       [
         [
-          -155.11898756323166,
+          -155.87560355157123,
           -18.95006613063069
         ],
         [
-          -155.11898756323166,
+          -155.87560355157123,
           67.55279494903347
         ],
         [
-          -162.4569431417017,
+          -161.85989995430268,
           67.55279494903347
         ],
         [
-          -162.4569431417017,
+          -161.85989995430268,
           -18.95006613063069
         ],
         [
-          -155.11898756323166,
+          -155.87560355157123,
           -18.95006613063069
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2022-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 4 for 2022: 5,542 parcels, 142 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 4 for 2022: 4,000 parcels, 111 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2022-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2022-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 5542,
+    "table:row_count": 4000,
     "title": "UTM zone 4 — 2022 field boundaries"
   },
   "stac_extensions": [

@@ -31,7 +31,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import rasterio
 import shapely
-from fbp import FTW_2E, run_windowed
+from fbp import FTW_2E as LEGACY_FTW_2E, run_windowed
 from pyproj import CRS, Transformer
 from rasterio.windows import Window
 from scipy import ndimage as ndi
@@ -162,6 +162,17 @@ SPEC = "nbg-pb-h0.01-t0.5+R25+F10+G2+A900"
 #: What every outline stamp records. ``fbp.FTW_2E`` runs with ``fast=True``, which the published
 #: run recorded as the ``+q1`` suffix and the ``fast`` backend.
 STAMP = {"spec": SPEC + "+q1", "backend": "fast"}
+
+# Spawned workers inherit this explicit recipe selection and its resume stamp.
+FTW_2E = LEGACY_FTW_2E
+RECIPE = os.environ.get("FTW_OUTLINE_RECIPE", "legacy")
+if RECIPE == "prob10-holes100-v1":
+    from production_recipe import configure
+
+    FTW_2E, STAMP = configure()
+    SPEC = STAMP["spec"].removesuffix("+q1")
+elif RECIPE != "legacy":
+    raise ValueError(f"Unknown FTW_OUTLINE_RECIPE: {RECIPE}")
 
 #: How a tile is cut into windows. It is in the fingerprint, so outlines from the old per-window
 #: loop, which left a field cut by two windows as two parcels, are not mixed with these.

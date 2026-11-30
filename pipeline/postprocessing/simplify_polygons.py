@@ -33,7 +33,7 @@ FP_KEY = b"simplify_fingerprint"
 
 def fingerprint(src: Path, tol: float) -> bytes:
     st = src.stat()
-    return f"tol={tol};size={st.st_size};mtime_ns={st.st_mtime_ns}".encode()
+    return f"coarsen-0.5.0-raster-2.5m;tol={tol};size={st.st_size};mtime_ns={st.st_mtime_ns}".encode()
 
 
 def is_current(dst: Path, src: Path, tol: float) -> bool:

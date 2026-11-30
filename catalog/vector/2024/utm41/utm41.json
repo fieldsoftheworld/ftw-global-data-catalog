@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220d15bc6786ddde88a0846e499a78c60e9231b99893d3a6c42ac7e314816ecafbb",
-      "file:size": 605697650,
+      "file:checksum": "1220353135d454087f67ac09c400526c1de6d07c5c7a8e74d0c4ae2754f11fd89aa5",
+      "file:size": 601267914,
       "href": "../zone=41/utm41.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 41 — 2024 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2024 collection: 1,009,826 predicted field parcels in UTM zone 41, WGS 84, 578 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2024 collection: 1,003,058 predicted field parcels in UTM zone 41, WGS 84, 573 MiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    59.14024539997966,
+    59.98212471163285,
     -19.68409329760589,
-    66.88558607263799,
+    66.43690161404146,
     67.55576331987926
   ],
   "collection": "ftw-s2-2024",
@@ -29,23 +29,23 @@
     "coordinates": [
       [
         [
-          66.88558607263799,
+          66.43690161404146,
           -19.68409329760589
         ],
         [
-          66.88558607263799,
+          66.43690161404146,
           67.55576331987926
         ],
         [
-          59.14024539997966,
+          59.98212471163285,
           67.55576331987926
         ],
         [
-          59.14024539997966,
+          59.98212471163285,
           -19.68409329760589
         ],
         [
-          66.88558607263799,
+          66.43690161404146,
           -19.68409329760589
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2024-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 41 for 2024: 1,009,826 parcels, 49,905 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 41 for 2024: 1,003,058 parcels, 49,561 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2024-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2024-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 1009826,
+    "table:row_count": 1003058,
     "title": "UTM zone 41 — 2024 field boundaries"
   },
   "stac_extensions": [

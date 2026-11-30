@@ -7,14 +7,14 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220c9e46f9c317900f9f8be53fb009e57f5da72c1af568f7bac1e0d52e0e7bee8c3",
-      "file:size": 1055706376,
+      "file:checksum": "12205efa98ead31a428ed3bf70a491ff61d028015e431b1426b24c3ef59ca532811d",
+      "file:size": 1014597732,
       "href": "../zone=23/utm23.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 23 — 2021 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2021 collection: 1,419,118 predicted field parcels in UTM zone 23, WGS 84, 1,007 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2021 collection: 1,332,304 predicted field parcels in UTM zone 23, WGS 84, 968 MiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2021-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 23 for 2021: 1,419,118 parcels, 123,503 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 23 for 2021: 1,332,304 parcels, 120,279 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2021-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2021-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 1419118,
+    "table:row_count": 1332304,
     "title": "UTM zone 23 — 2021 field boundaries"
   },
   "stac_extensions": [

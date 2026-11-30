@@ -7,20 +7,20 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220ca755fce29432482415d286b13b5d2c88d62c0d561475589bcab6fa2d9baf388",
-      "file:size": 1822570488,
+      "file:checksum": "12201cc4319a15abcb9783dee7a8707e47ec1ed5bb67e764d7614837d237118df05f",
+      "file:size": 1810247641,
       "href": "../zone=13/utm13.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 13 — 2022 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2022 collection: 2,289,429 predicted field parcels in UTM zone 13, WGS 84, 1.7 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2022 collection: 2,265,100 predicted field parcels in UTM zone 13, WGS 84, 1.7 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    -109.04454510947669,
-    17.92950714032966,
+    -108.00496819566753,
+    17.934602348820455,
     -100.62471275117083,
     73.69383373986444
   ],
@@ -30,23 +30,23 @@
       [
         [
           -100.62471275117083,
-          17.92950714032966
+          17.934602348820455
         ],
         [
           -100.62471275117083,
           73.69383373986444
         ],
         [
-          -109.04454510947669,
+          -108.00496819566753,
           73.69383373986444
         ],
         [
-          -109.04454510947669,
-          17.92950714032966
+          -108.00496819566753,
+          17.934602348820455
         ],
         [
           -100.62471275117083,
-          17.92950714032966
+          17.934602348820455
         ]
       ]
     ],
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2022-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 13 for 2022: 2,289,429 parcels, 276,774 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 13 for 2022: 2,265,100 parcels, 275,803 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2022-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2022-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 2289429,
+    "table:row_count": 2265100,
     "title": "UTM zone 13 — 2022 field boundaries"
   },
   "stac_extensions": [

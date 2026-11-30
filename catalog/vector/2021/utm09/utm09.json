@@ -7,46 +7,46 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "12204f903c9003032cd4753ff3c7f050166765914b4e822fc67f132a6e1f5c6bd749",
-      "file:size": 434352,
+      "file:checksum": "122015f078491348d02f5dacdd1db0e4b4c44b054c5c5510168937fb47c79a8fbc48",
+      "file:size": 201440,
       "href": "../zone=09/utm09.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 9 — 2021 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2021 collection: 1,189 predicted field parcels in UTM zone 9, WGS 84, 424 KiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2021 collection: 379 predicted field parcels in UTM zone 9, WGS 84, 197 KiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    -132.0010233250292,
-    50.22444953556538,
-    -124.43837766409179,
-    67.58383206919893
+    -131.9937560317023,
+    50.32193407506785,
+    -125.90617287634514,
+    66.18532938057722
   ],
   "collection": "ftw-s2-2021",
   "geometry": {
     "coordinates": [
       [
         [
-          -124.43837766409179,
-          50.22444953556538
+          -125.90617287634514,
+          50.32193407506785
         ],
         [
-          -124.43837766409179,
-          67.58383206919893
+          -125.90617287634514,
+          66.18532938057722
         ],
         [
-          -132.0010233250292,
-          67.58383206919893
+          -131.9937560317023,
+          66.18532938057722
         ],
         [
-          -132.0010233250292,
-          50.22444953556538
+          -131.9937560317023,
+          50.32193407506785
         ],
         [
-          -124.43837766409179,
-          50.22444953556538
+          -125.90617287634514,
+          50.32193407506785
         ]
       ]
     ],
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2021-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 9 for 2021: 1,189 parcels, 18 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 9 for 2021: 379 parcels, 12 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2021-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2021-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 1189,
+    "table:row_count": 379,
     "title": "UTM zone 9 — 2021 field boundaries"
   },
   "stac_extensions": [

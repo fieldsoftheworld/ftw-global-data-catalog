@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220ed5cc8944bf6d88c1626879d84d428b217cca1b0227ada81cbac08bf5a78472f",
-      "file:size": 4491519122,
+      "file:checksum": "12202fb8fd863453b6a635360e5e0bd9d6ca486c2f1000086cd180615999bd13a63d",
+      "file:size": 4423179273,
       "href": "../zone=36/utm36.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 36 — 2021 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2021 collection: 8,411,866 predicted field parcels in UTM zone 36, WGS 84, 4.2 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2021 collection: 8,208,896 predicted field parcels in UTM zone 36, WGS 84, 4.1 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    29.90633333579612,
-    -31.296024746954053,
-    37.49066405456671,
+    29.985041585200975,
+    -31.225808909796598,
+    36.61058334041039,
     68.83545599270018
   ],
   "collection": "ftw-s2-2021",
@@ -29,24 +29,24 @@
     "coordinates": [
       [
         [
-          37.49066405456671,
-          -31.296024746954053
+          36.61058334041039,
+          -31.225808909796598
         ],
         [
-          37.49066405456671,
+          36.61058334041039,
           68.83545599270018
         ],
         [
-          29.90633333579612,
+          29.985041585200975,
           68.83545599270018
         ],
         [
-          29.90633333579612,
-          -31.296024746954053
+          29.985041585200975,
+          -31.225808909796598
         ],
         [
-          37.49066405456671,
-          -31.296024746954053
+          36.61058334041039,
+          -31.225808909796598
         ]
       ]
     ],
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2021-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 36 for 2021: 8,411,866 parcels, 344,399 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 36 for 2021: 8,208,896 parcels, 341,649 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2021-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2021-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 8411866,
+    "table:row_count": 8208896,
     "title": "UTM zone 36 — 2021 field boundaries"
   },
   "stac_extensions": [

@@ -94,3 +94,44 @@ def test_output_is_always_polygonal(capsys):
     sliver = shapely.Polygon([(0, 0), (10, 0), (0, 0)])
     out = simplify_coverage(np.array([shapely.box(50, 50, 60, 60), sliver], dtype=object), 5.0)
     assert set(shapely.get_type_id(out)) <= {3, 6}, [g.geom_type for g in out]
+
+
+def test_previous_recipe_is_not_resumed(tmp_path):
+    """Identical source and tolerance still require the raster-aware recipe."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    from simplify_polygons import FP_KEY, fingerprint, is_current
+
+    src, dst = tmp_path / "raw.parquet", tmp_path / "simplified.parquet"
+    pq.write_table(pa.table({"id": [1]}), src)
+    current = fingerprint(src, 5.0)
+    old = current.replace(b"coarsen-0.5.0-raster-2.5m", b"coarsen-0.4.0")
+    pq.write_table(pa.table({"id": [1]}).replace_schema_metadata({FP_KEY: old}), dst)
+    assert not is_current(dst, src, 5.0)
+    pq.write_table(pa.table({"id": [1]}).replace_schema_metadata({FP_KEY: current}), dst)
+    assert is_current(dst, src, 5.0)
+
+
+def test_paired_pixel_contacts_retain_a_lane() -> None:
+    upper = [(0, 0)]
+    lower = [(0, 0)]
+    for i in range(20):
+        x = i * 2.5
+        upper.extend([(x, x + 2.5), (x + 2.5, x + 2.5)])
+        lower.extend([(x + 2.5, x), (x + 2.5, x + 2.5)])
+    a = shapely.Polygon([*upper, (50, 55), (-20, 55), (-20, 0)])
+    b = shapely.Polygon([*lower, (70, 50), (70, -5), (0, -5)])
+    aa, bb = simplify_coverage(np.array([a, b]), 0.1)
+    assert aa.is_valid
+    assert bb.is_valid
+    assert aa.intersection(bb).area == 0
+    for x in range(10, 40):
+        cross = shapely.LineString([(x, x - 4), (x, x + 4)])
+        assert np.isclose(cross.difference(aa.union(bb)).length, 2.5)
+    # Straight through the middle of the run without welding it shut.
+    center = shapely.box(10, 10, 40, 40)
+    for g in (aa, bb):
+        line = g.boundary.intersection(center)
+        assert np.isclose(
+            line.length, shapely.Point(line.coords[0]).distance(shapely.Point(line.coords[-1]))
+        )

@@ -7,19 +7,19 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "12201dc8a5bab02a06915387e7739b8040ba80614793f7983182a80fdaeda98db2df",
-      "file:size": 2021495895,
+      "file:checksum": "1220269047e8c5f0225a241311e6f2e52e79e2678eeb551ba3fb03de6ddf301abd38",
+      "file:size": 1987958107,
       "href": "../zone=29/utm29.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 29 — 2024 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2024 collection: 3,754,893 predicted field parcels in UTM zone 29, WGS 84, 1.9 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2024 collection: 3,648,358 predicted field parcels in UTM zone 29, WGS 84, 1.9 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    -12.045798170011297,
+    -11.98240186648644,
     4.369176839795886,
     -5.424549788301701,
     61.839732935315716
@@ -37,11 +37,11 @@
           61.839732935315716
         ],
         [
-          -12.045798170011297,
+          -11.98240186648644,
           61.839732935315716
         ],
         [
-          -12.045798170011297,
+          -11.98240186648644,
           4.369176839795886
         ],
         [
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2024-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 29 for 2024: 3,754,893 parcels, 72,528 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 29 for 2024: 3,648,358 parcels, 71,459 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2024-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2024-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 3754893,
+    "table:row_count": 3648358,
     "title": "UTM zone 29 — 2024 field boundaries"
   },
   "stac_extensions": [

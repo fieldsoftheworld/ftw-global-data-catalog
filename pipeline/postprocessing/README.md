@@ -1,5 +1,12 @@
 # Polygon postprocessing
 
+To reproduce the updated 2018 and 2020–2025 release, set
+`FTW_OUTLINE_RECIPE=prob10-holes100-v1` for extraction, run the Impact
+Observatory (IO) crop filter [`io_crop_filter.py`](io_crop_filter.py) before
+simplification, and simplify with Coarsen 0.5.0 using `raster_pixel_size=2.5`
+and a 5 m tolerance. The chain below documents the original recipe, and its AWS
+and SLURM launchers do not run the IO stage.
+
 This directory turns the 2.5 m field/boundary probability COGs that inference writes
 into the per-UTM-zone fiboa GeoParquet the catalog publishes under `vector/`. Four
 stages run in order, and each writes a tree the next one reads:

@@ -32,7 +32,7 @@ def simplify_coverage(geoms: np.ndarray, tolerance_m: float, label: str = "") ->
     if inv.any():
         out[inv] = _polygonal(shapely.make_valid(out[inv]), label)
     try:
-        out = np.asarray(coarsen.coverage_simplify(out, tolerance_m, threads=1), dtype=object)
+        out = np.asarray(coarsen.coverage_simplify(out, tolerance_m, threads=1, raster_pixel_size=2.5), dtype=object)
     except (shapely.errors.GEOSException, ValueError) as exc:
         # Return the coverage unsimplified rather than fall back per geometry, which would
         # simplify the two sides of a shared edge independently and open gaps.

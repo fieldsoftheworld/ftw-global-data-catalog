@@ -1,5 +1,12 @@
 # Postprocessing on AWS
 
+This chain runs the original recipe, so running it unchanged does not
+reproduce the corrected 2018 and 2020–2025 release. The
+[postprocessing README](../README.md) documents the updated extraction recipe
+(`prob10-holes100-v1`) and the cross-zone Impact Observatory crop filter that
+runs before raster-aware simplification. The production fleet launchers live in
+`taylor-geospatial/global-ftw-2e`.
+
 `launch.sh` runs `outlines.py` on a fleet of EC2 CPU boxes and then, for one year at a time, the
 rest of the chain on one large box: `simplify_polygons.py`, `merge_polygons.py`,
 `fiboa_ranges.py local` and `qa_vector.py`.

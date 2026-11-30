@@ -7,45 +7,45 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220c4b815bd17b3e5dcabcb0ccbe10043df204b1bfc2ba1c7df9dfe03bb94265213",
-      "file:size": 3967770288,
+      "file:checksum": "12206e4e4ebe81bc7342459b721810a54a3e0fde471ca99f83f8f5a3dd58a89691f8",
+      "file:size": 3954854302,
       "href": "../zone=43/utm43.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 43 — 2021 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2021 collection: 14,857,840 predicted field parcels in UTM zone 43, WGS 84, 3.7 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2021 collection: 14,822,018 predicted field parcels in UTM zone 43, WGS 84, 3.7 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
     71.98712787607269,
     -7.443576929778808,
-    79.84781296656662,
-    68.4787979325194
+    78.69400662810395,
+    68.23180978122852
   ],
   "collection": "ftw-s2-2021",
   "geometry": {
     "coordinates": [
       [
         [
-          79.84781296656662,
+          78.69400662810395,
           -7.443576929778808
         ],
         [
-          79.84781296656662,
-          68.4787979325194
+          78.69400662810395,
+          68.23180978122852
         ],
         [
           71.98712787607269,
-          68.4787979325194
+          68.23180978122852
         ],
         [
           71.98712787607269,
           -7.443576929778808
         ],
         [
-          79.84781296656662,
+          78.69400662810395,
           -7.443576929778808
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2021-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 43 for 2021: 14,857,840 parcels, 134,841 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 43 for 2021: 14,822,018 parcels, 134,250 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2021-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2021-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 14857840,
+    "table:row_count": 14822018,
     "title": "UTM zone 43 — 2021 field boundaries"
   },
   "stac_extensions": [

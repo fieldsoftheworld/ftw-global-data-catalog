@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "12208529a936f5eb4507884b78936a912599234c762b0070adcc893940e8e965ff3d",
-      "file:size": 1206242111,
+      "file:checksum": "12205e6dfcd6eadbe07369f6d7c75e94370f34eed230524d490f8e72bb691445f707",
+      "file:size": 1202008381,
       "href": "../zone=44/utm44.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 44 — 2020 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2020 collection: 3,645,645 predicted field parcels in UTM zone 44, WGS 84, 1.1 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2020 collection: 3,634,923 predicted field parcels in UTM zone 44, WGS 84, 1.1 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    77.63821223912004,
+    77.98794693359261,
     5.963490967386615,
-    86.26371585504101,
+    84.53273174584477,
     71.00200488691786
   ],
   "collection": "ftw-s2-2020",
@@ -29,23 +29,23 @@
     "coordinates": [
       [
         [
-          86.26371585504101,
+          84.53273174584477,
           5.963490967386615
         ],
         [
-          86.26371585504101,
+          84.53273174584477,
           71.00200488691786
         ],
         [
-          77.63821223912004,
+          77.98794693359261,
           71.00200488691786
         ],
         [
-          77.63821223912004,
+          77.98794693359261,
           5.963490967386615
         ],
         [
-          86.26371585504101,
+          84.53273174584477,
           5.963490967386615
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2020-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 44 for 2020: 3,645,645 parcels, 63,597 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 44 for 2020: 3,634,923 parcels, 63,321 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2020-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2020-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 3645645,
+    "table:row_count": 3634923,
     "title": "UTM zone 44 — 2020 field boundaries"
   },
   "stac_extensions": [
