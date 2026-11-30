@@ -47,5 +47,3 @@ def test_all_years_still_required_for_known_coverage():
     for labels in years:
         known &= labels != 0
     assert known.tolist() == [[True, False]]
-
-
