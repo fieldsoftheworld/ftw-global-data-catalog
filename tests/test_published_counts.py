@@ -49,6 +49,29 @@ class PublishedCountsTests(unittest.TestCase):
                 json.loads((root / "catalog.json").read_text())["links"], doc["links"]
             )
 
+    def test_catalog_summary_replaced_in_place(self):
+        rows = [{"year": y, "zone": 1, "n_parcels": y} for y in range(2017, 2026)]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "vector").mkdir()
+            readme = "# Fields\n\nIntro.\n\n"
+            readme += "| Year | Processing | Raster tiles | Predicted parcels |\n|---|---|---:|---:|\n"
+            for y in range(2017, 2026):
+                readme += f"| [{y}](./{y}/collection.json) | Updated | 1 | 2 |\n"
+            for name in ("README.md", "vector/README.md"):
+                (root / name).write_text(readme)
+            old = (
+                "Head. Published inventory checked 2026-11-01: 1 records. Counts sum "
+                "`n_parcels` in [the index](https://x/index/vector.parquet). Tail."
+            )
+            for name in ("catalog.json", "vector/catalog.json"):
+                (root / name).write_text(json.dumps({"description": old}))
+            refresh(root, rows, "2026-11-30")
+            text = json.loads((root / "catalog.json").read_text())["description"]
+            self.assertTrue(text.startswith("Head. As of 2026-11-30,"), text)
+            self.assertTrue(text.endswith("vector.parquet). Tail."), text)
+            self.assertNotIn("Published inventory", text)
+
 
 if __name__ == "__main__":
     unittest.main()

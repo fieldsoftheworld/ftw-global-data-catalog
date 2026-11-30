@@ -75,10 +75,9 @@ LICENSE_LINE = ("Data licence: "
 #: what the catalog holds but not that it is the entry point for both
 #: editions. Everything the publisher wrote after it is kept verbatim.
 ROOT_DESCRIPTION_OPENING = (
-    "The single entry point for Fields of the World (FTW) global "
-    "field-boundary data. The collections in this catalog are the "
-    "**2nd Edition**, the current release: per-year vector and raster "
-    "collections of FTW global field-boundary predictions."
+    "The entry point for Fields of the World (FTW) global field-boundary "
+    "data. This catalog holds the **2nd Edition**, the current release, as "
+    "per-year vector and raster collections of FTW field-boundary predictions."
 )
 PUBLISHED_FIRST_SENTENCE = (
     "Fields of the World global field-boundary predictions, organized into "
@@ -86,6 +85,22 @@ PUBLISHED_FIRST_SENTENCE = (
 )
 
 ROOT_DESCRIPTION_TAIL = (
+    "The **1st Edition** (10 m PRUE predictions for 2024 and 2025, with "
+    "prediction-confidence layers, probability Zarr and Sentinel-2 "
+    "composites) is published separately under "
+    "`ftw/global-data/first-edition` and is linked here as the "
+    f"[{FIRST_EDITION['title']}]({FIRST_EDITION['href']}) sub-catalog. The "
+    "two editions come from different models, resolutions and years, so they "
+    "are alternatives rather than versions of one layer."
+)
+
+#: Earlier wordings of the opening and tail, stripped before rebuilding so a
+#: description written by an older version of this script is not doubled.
+OLD_ROOT_DESCRIPTION_PARTS = (
+    "The single entry point for Fields of the World (FTW) global "
+    "field-boundary data. The collections in this catalog are the "
+    "**2nd Edition**, the current release: per-year vector and raster "
+    "collections of FTW global field-boundary predictions.",
     "The **1st Edition** — 10 m PRUE predictions for 2024 and 2025, with "
     "prediction-confidence layers, probability Zarr and Sentinel-2 "
     "composites — is published separately, under "
@@ -93,7 +108,7 @@ ROOT_DESCRIPTION_TAIL = (
     f"[{FIRST_EDITION['title']}]({FIRST_EDITION['href']}) sub-catalog. The "
     "two editions come from different models at different resolutions over "
     "different years, so they are alternatives rather than versions of one "
-    "layer."
+    "layer.",
 )
 
 #: A5 resolution -> the zoom it draws at in `cells-{year}.pmtiles`.
@@ -227,7 +242,7 @@ def fix_root(doc: dict) -> None:
     # publisher wrote after that first one.
     description = doc["description"]
     for part in (ROOT_DESCRIPTION_OPENING, ROOT_DESCRIPTION_TAIL,
-                 PUBLISHED_FIRST_SENTENCE):
+                 *OLD_ROOT_DESCRIPTION_PARTS, PUBLISHED_FIRST_SENTENCE):
         description = description.replace(part, "").strip()
     doc["description"] = " ".join(
         [ROOT_DESCRIPTION_OPENING, description, ROOT_DESCRIPTION_TAIL])

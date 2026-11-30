@@ -33,14 +33,21 @@ def summary(counts, updated_years, checked_date):
     """Describe field-year counts without conflating repeated physical fields."""
     updated = sum(counts[y] for y in updated_years)
     return (
-        f"Published inventory checked {checked_date}: **{sum(counts.values()):,} "
-        f"predicted field-boundary records** across {min(counts)}–{max(counts)}. "
-        f"The updated releases (2018 and 2020–2025) contain **{updated:,} records**; "
-        "2017 and 2019 retain their historical releases. These are field-year "
-        "records, not unique physical fields across years. Counts sum `n_parcels` "
-        "once per zone file in [the published vector index]"
+        f"As of {checked_date}, the published vector index lists "
+        f"**{sum(counts.values()):,} predicted field boundaries** for "
+        f"{min(counts)}–{max(counts)}. The updated releases (2018 and 2020–2025) "
+        f"hold **{updated:,}** of them. Each year is counted separately, so a "
+        "field mapped in several years appears once per year. The totals sum "
+        "`n_parcels` over every zone file in [the published vector index]"
         "(https://data.source.coop/ftw/global-data-2e/index/vector.parquet)."
     )
+
+
+# The summary sentence in a catalog description, in its current or earlier wording.
+SUMMARY_RE = re.compile(
+    r"\s*(?:As of \d{4}-\d{2}-\d{2}, the published vector index"
+    r"|Published inventory checked).*?index/vector\.parquet\)\."
+)
 
 
 def refresh(root, rows, checked_date):
@@ -85,9 +92,13 @@ def refresh(root, rows, checked_date):
     for name in ("catalog.json", "vector/catalog.json"):
         path = root / name
         doc = json.loads(path.read_text())
-        description = doc["description"]
-        description = re.sub(r" Published inventory checked .*", "", description)
-        doc["description"] = description + " " + text.replace("**", "")
+        # Replace the summary where it sits; the root description continues
+        # after it, so stripping to the end would drop the 1st Edition text.
+        plain = " " + text.replace("**", "")
+        description, n = SUMMARY_RE.subn(
+            lambda _, p=plain: p, doc["description"], count=1
+        )
+        doc["description"] = description if n else doc["description"] + plain
         path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
 
 
