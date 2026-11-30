@@ -24,9 +24,7 @@ jobs:
       # this catalog declares; tests/test_portolan_conformance.py checks the
       # same range at run time.
       #
-      # stac-check stays unpinned on purpose. The stac-check exemption in
-      # docs/conformance.md expires when the upstream crash stops. That only
-      # happens if CI takes each new release.
+      # Validate with current stac-check; no extension-error exemptions.
       - name: Install the validators
         run: python -m pip install 'rashid>=0.4.0,<0.5.0' stac-check pyarrow numpy duckdb shapely pyproj rasterio
 
@@ -47,3 +45,10 @@ jobs:
         run: |
           python -m pip install pytest boto3
           python -m pytest -q pipeline/test_s3_put_retry.py pipeline/test_run_year.py pipeline/test_web_cells.py
+
+      - name: Production postprocessing regressions
+        env:
+          PYTHONPATH: pipeline/postprocessing
+        run: |
+          python -m pip install coarsen==0.5.0 scipy
+          python -m pytest -q pipeline/postprocessing/tests/test_io_zone_coverage.py pipeline/postprocessing/tests/test_io_crop_filter.py pipeline/postprocessing/tests/test_polygons.py pipeline/postprocessing/tests/test_production_recipe.py

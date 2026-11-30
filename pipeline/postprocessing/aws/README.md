@@ -1,5 +1,11 @@
 # Postprocessing on AWS
 
+This is the historical chain. The [production port guide](../../../docs/production-pipeline.md)
+documents the explicit R10/H100 extraction recipe and cross-zone IO stage needed
+before raster-aware simplification. Do not run this chain unchanged as a reproduction
+of the corrected 2018/2020–2025 release. Production fleet controllers remain in
+`taylor-geospatial/global-ftw-2e`.
+
 `launch.sh` runs `outlines.py` on a fleet of EC2 CPU boxes and then, for one year at a time, the
 rest of the chain on one large box: `simplify_polygons.py`, `merge_polygons.py`,
 `fiboa_ranges.py local` and `qa_vector.py`.

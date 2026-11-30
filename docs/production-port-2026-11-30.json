@@ -1,0 +1,44 @@
+{
+  "source_repository": "https://github.com/taylor-geospatial/global-ftw-2e",
+  "source_commit": "c8b0e110f63bf7a82c1569644afe7d8390142fe7",
+  "exact_copies": [
+    {
+      "source": "scripts/aws_pp/io_zone_coverage.py",
+      "destination": "pipeline/postprocessing/io_zone_coverage.py",
+      "source_sha256": "f63fd941d191a91ed52b249450fee8d4c2e0c79f18d23db12133d8ae4b646c5e",
+      "status": "published cross-zone-v3 logic"
+    },
+    {
+      "source": "scripts/aws_pp/io_area_eligibility.py",
+      "destination": "pipeline/postprocessing/io_area_eligibility.py",
+      "source_sha256": "4cb63fece53a5dd8e1bf4db0a7ca2022acd8f894f4e4c7a19aadbc9ba855e5a0",
+      "status": "experimental, not enabled"
+    }
+  ],
+  "deployment": "No production processing launched or changed",
+  "adaptations": [
+    {
+      "source": "scripts/aws_pp/production_recipe.py",
+      "destination": "pipeline/postprocessing/production_recipe.py",
+      "change": "Portable configure and identical indexed hole-filling logic; omit account-specific patch runner"
+    },
+    {
+      "source": [
+        "scripts/aws_pp/io_zone_stream.py",
+        "scripts/aws_pp/io_zone_adapter.py",
+        "scripts/aws_pp/quality_filter_trial.py"
+      ],
+      "destination": "pipeline/postprocessing/io_crop_filter.py",
+      "change": "Portable local-file runner using production measurement and mask rules; cloud admission stays in production repo"
+    },
+    {
+      "source": "scripts/aws_pp/raster_simplification.py",
+      "destination": [
+        "pipeline/postprocessing/polygons.py",
+        "pipeline/postprocessing/simplify_polygons.py",
+        "pipeline/postprocessing/requirements.txt"
+      ],
+      "change": "Coarsen 0.5.0 with raster_pixel_size=2.5 and changed resume fingerprint"
+    }
+  ]
+}
