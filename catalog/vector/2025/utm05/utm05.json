@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220cbe497caf9fd9d510adf5b65c4bb0449a1ed6c453f827656b9212b3c05d9b400",
-      "file:size": 3273143,
+      "file:checksum": "122050a3657c74c14e719c422876ee4a0da641daa8cf7660f680a1d9704e8179478b",
+      "file:size": 1556580,
       "href": "../zone=05/utm05.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 5 — 2025 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2025 collection: 8,090 predicted field parcels in UTM zone 5, WGS 84, 3.1 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2025 collection: 2,667 predicted field parcels in UTM zone 5, WGS 84, 1.5 MiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    -156.6196307065849,
+    -156.19434628124964,
     -16.851202947284737,
-    -148.6084098979194,
+    -148.70442295589896,
     67.59847236476219
   ],
   "collection": "ftw-s2-2025",
@@ -29,23 +29,23 @@
     "coordinates": [
       [
         [
-          -148.6084098979194,
+          -148.70442295589896,
           -16.851202947284737
         ],
         [
-          -148.6084098979194,
+          -148.70442295589896,
           67.59847236476219
         ],
         [
-          -156.6196307065849,
+          -156.19434628124964,
           67.59847236476219
         ],
         [
-          -156.6196307065849,
+          -156.19434628124964,
           -16.851202947284737
         ],
         [
-          -148.6084098979194,
+          -148.70442295589896,
           -16.851202947284737
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2025-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 5 for 2025: 8,090 parcels, 150 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 5 for 2025: 2,667 parcels, 85 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2025-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2025-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 8090,
+    "table:row_count": 2667,
     "title": "UTM zone 5 — 2025 field boundaries"
   },
   "stac_extensions": [

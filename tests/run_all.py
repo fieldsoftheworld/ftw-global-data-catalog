@@ -16,6 +16,8 @@ TESTS = [
     "test_links.py",
     "test_git_ext.py",
     "test_counts.py",
+    "test_published_counts.py",
+    "test_adopt_vector_release.py",
     "test_readme_images.py",
     "test_build_vector_items.py",
     "test_thumbnails.py",

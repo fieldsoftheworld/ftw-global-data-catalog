@@ -7,20 +7,20 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220f7678de295af461857f756bc7161d94e7ce25062c53df0e2682b3d99cb72d79f",
-      "file:size": 5174568678,
+      "file:checksum": "12206f1b7545e41131d47f8ef356ff47a7d753b6d3165b69942909b12b9299d31d3c",
+      "file:size": 5095812836,
       "href": "../zone=31/utm31.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 31 — 2021 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2021 collection: 7,893,566 predicted field parcels in UTM zone 31, WGS 84, 4.8 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2021 collection: 7,667,892 predicted field parcels in UTM zone 31, WGS 84, 4.7 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    -0.12589203333120355,
-    4.2719554527495465,
+    -0.02886864959922861,
+    4.582829960052185,
     6.539379994852813,
     53.75740463797252
   ],
@@ -30,23 +30,23 @@
       [
         [
           6.539379994852813,
-          4.2719554527495465
+          4.582829960052185
         ],
         [
           6.539379994852813,
           53.75740463797252
         ],
         [
-          -0.12589203333120355,
+          -0.02886864959922861,
           53.75740463797252
         ],
         [
-          -0.12589203333120355,
-          4.2719554527495465
+          -0.02886864959922861,
+          4.582829960052185
         ],
         [
           6.539379994852813,
-          4.2719554527495465
+          4.582829960052185
         ]
       ]
     ],
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2021-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 31 for 2021: 7,893,566 parcels, 215,026 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 31 for 2021: 7,667,892 parcels, 212,428 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2021-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2021-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 7893566,
+    "table:row_count": 7667892,
     "title": "UTM zone 31 — 2021 field boundaries"
   },
   "stac_extensions": [

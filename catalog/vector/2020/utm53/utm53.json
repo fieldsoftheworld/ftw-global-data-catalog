@@ -7,45 +7,45 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220f2e27a530b86c3dcf11c1ed466f4f43123a43f50aecec712cb19f2463659d401",
-      "file:size": 465579200,
+      "file:checksum": "12208b2be475153590378351d5035eb931b96ffbfafbcd8351be3ec8ee96e8f80802",
+      "file:size": 452663892,
       "href": "../zone=53/utm53.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 53 — 2020 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2020 collection: 1,166,192 predicted field parcels in UTM zone 53, WGS 84, 444 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2020 collection: 1,124,944 predicted field parcels in UTM zone 53, WGS 84, 432 MiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    131.9944282920559,
+    131.99564576294776,
     -36.00172795113517,
-    140.70283227548748,
-    76.16916976178196
+    139.44161176645912,
+    75.72013165214025
   ],
   "collection": "ftw-s2-2020",
   "geometry": {
     "coordinates": [
       [
         [
-          140.70283227548748,
+          139.44161176645912,
           -36.00172795113517
         ],
         [
-          140.70283227548748,
-          76.16916976178196
+          139.44161176645912,
+          75.72013165214025
         ],
         [
-          131.9944282920559,
-          76.16916976178196
+          131.99564576294776,
+          75.72013165214025
         ],
         [
-          131.9944282920559,
+          131.99564576294776,
           -36.00172795113517
         ],
         [
-          140.70283227548748,
+          139.44161176645912,
           -36.00172795113517
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2020-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 53 for 2020: 1,166,192 parcels, 40,433 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 53 for 2020: 1,124,944 parcels, 39,895 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2020-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2020-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 1166192,
+    "table:row_count": 1124944,
     "title": "UTM zone 53 — 2020 field boundaries"
   },
   "stac_extensions": [

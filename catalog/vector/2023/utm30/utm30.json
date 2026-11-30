@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220bbb53e59d243db7f61914fff2f6a403f620ed0aa3393bad84a72ce4b90eefe96",
-      "file:size": 5729777981,
+      "file:checksum": "1220977931a165c53b889c7627777d05f0dd4c90a71b7b9982ac9248cd2c016412e3",
+      "file:size": 5666479613,
       "href": "../zone=30/utm30.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 30 — 2023 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2023 collection: 8,658,879 predicted field parcels in UTM zone 30, WGS 84, 5.3 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2023 collection: 8,510,903 predicted field parcels in UTM zone 30, WGS 84, 5.3 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
     -6.008574037662361,
     4.830998228536197,
-    0.9068903631360019,
+    0.5507520896663057,
     60.76073413376268
   ],
   "collection": "ftw-s2-2023",
@@ -29,11 +29,11 @@
     "coordinates": [
       [
         [
-          0.9068903631360019,
+          0.5507520896663057,
           4.830998228536197
         ],
         [
-          0.9068903631360019,
+          0.5507520896663057,
           60.76073413376268
         ],
         [
@@ -45,7 +45,7 @@
           4.830998228536197
         ],
         [
-          0.9068903631360019,
+          0.5507520896663057,
           4.830998228536197
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2023-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 30 for 2023: 8,658,879 parcels, 235,563 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 30 for 2023: 8,510,903 parcels, 233,795 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2023-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2023-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 8658879,
+    "table:row_count": 8510903,
     "title": "UTM zone 30 — 2023 field boundaries"
   },
   "stac_extensions": [

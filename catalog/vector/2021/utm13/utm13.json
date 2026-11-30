@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220d4ba89e904b38d7cf9c0a98e30162779b3ab18f0db4c7562650d7c089fce25b7",
-      "file:size": 1935264711,
+      "file:checksum": "12205cbe35b544040c60d3793551193fcce954c753d838526aa1ca26e9cce6275610",
+      "file:size": 1920280147,
       "href": "../zone=13/utm13.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 13 — 2021 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2021 collection: 2,418,417 predicted field parcels in UTM zone 13, WGS 84, 1.8 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2021 collection: 2,388,240 predicted field parcels in UTM zone 13, WGS 84, 1.8 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    -109.04449775891466,
-    17.924987300020934,
-    -100.87787925325394,
+    -108.00463171180031,
+    17.932333849514055,
+    -101.40957973123135,
     73.75182783195697
   ],
   "collection": "ftw-s2-2021",
@@ -29,24 +29,24 @@
     "coordinates": [
       [
         [
-          -100.87787925325394,
-          17.924987300020934
+          -101.40957973123135,
+          17.932333849514055
         ],
         [
-          -100.87787925325394,
+          -101.40957973123135,
           73.75182783195697
         ],
         [
-          -109.04449775891466,
+          -108.00463171180031,
           73.75182783195697
         ],
         [
-          -109.04449775891466,
-          17.924987300020934
+          -108.00463171180031,
+          17.932333849514055
         ],
         [
-          -100.87787925325394,
-          17.924987300020934
+          -101.40957973123135,
+          17.932333849514055
         ]
       ]
     ],
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2021-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 13 for 2021: 2,418,417 parcels, 294,480 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 13 for 2021: 2,388,240 parcels, 293,372 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2021-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2021-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 2418417,
+    "table:row_count": 2388240,
     "title": "UTM zone 13 — 2021 field boundaries"
   },
   "stac_extensions": [

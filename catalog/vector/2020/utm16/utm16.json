@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220a4abf3f5cc332edbc56a4dfd79a204fb56346b9aec39129ece974abe99a0bef5",
-      "file:size": 1788573237,
+      "file:checksum": "12209a554fbc3a89b9802310817cb5cb3a9132a380b83d4ca8f91a86a3f70a09200b",
+      "file:size": 1771325850,
       "href": "../zone=16/utm16.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 16 — 2020 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2020 collection: 2,707,443 predicted field parcels in UTM zone 16, WGS 84, 1.7 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2020 collection: 2,655,195 predicted field parcels in UTM zone 16, WGS 84, 1.6 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    -90.2557813983721,
-    9.166328589893652,
-    -80.91340906491942,
+    -90.01159505456638,
+    9.283884921073124,
+    -81.0735743833137,
     80.8807513881164
   ],
   "collection": "ftw-s2-2020",
@@ -29,24 +29,24 @@
     "coordinates": [
       [
         [
-          -80.91340906491942,
-          9.166328589893652
+          -81.0735743833137,
+          9.283884921073124
         ],
         [
-          -80.91340906491942,
+          -81.0735743833137,
           80.8807513881164
         ],
         [
-          -90.2557813983721,
+          -90.01159505456638,
           80.8807513881164
         ],
         [
-          -90.2557813983721,
-          9.166328589893652
+          -90.01159505456638,
+          9.283884921073124
         ],
         [
-          -80.91340906491942,
-          9.166328589893652
+          -81.0735743833137,
+          9.283884921073124
         ]
       ]
     ],
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2020-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 16 for 2020: 2,707,443 parcels, 227,352 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 16 for 2020: 2,655,195 parcels, 226,779 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2020-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2020-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 2707443,
+    "table:row_count": 2655195,
     "title": "UTM zone 16 — 2020 field boundaries"
   },
   "stac_extensions": [

@@ -7,45 +7,45 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "122050127eab090c8999ed380da1d5c47ed003743dc3caf40c703b1ca1b03b3022a1",
-      "file:size": 1483830,
+      "file:checksum": "12202268004546d5f5e0c9c81fbdf9bfcf3577dd70f388cd8fe8e08398b8c1cb5fa3",
+      "file:size": 92672,
       "href": "../zone=08/utm08.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 8 — 2024 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2024 collection: 5,942 predicted field parcels in UTM zone 8, WGS 84, 1.4 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2024 collection: 151 predicted field parcels in UTM zone 8, WGS 84, 90 KiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    -138.87504944443566,
+    -138.36753129292225,
     -21.546340978177863,
-    -130.1375528586865,
-    68.47812588143354
+    -131.96885867677113,
+    68.19812148208851
   ],
   "collection": "ftw-s2-2024",
   "geometry": {
     "coordinates": [
       [
         [
-          -130.1375528586865,
+          -131.96885867677113,
           -21.546340978177863
         ],
         [
-          -130.1375528586865,
-          68.47812588143354
+          -131.96885867677113,
+          68.19812148208851
         ],
         [
-          -138.87504944443566,
-          68.47812588143354
+          -138.36753129292225,
+          68.19812148208851
         ],
         [
-          -138.87504944443566,
+          -138.36753129292225,
           -21.546340978177863
         ],
         [
-          -130.1375528586865,
+          -131.96885867677113,
           -21.546340978177863
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2024-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 8 for 2024: 5,942 parcels, 32 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 8 for 2024: 151 parcels, 5 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2024-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2024-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 5942,
+    "table:row_count": 151,
     "title": "UTM zone 8 — 2024 field boundaries"
   },
   "stac_extensions": [

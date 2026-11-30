@@ -7,20 +7,20 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220f52158067a474117ed2d2bd7518d1f4142059e838da6a561ab1770903b72e0f5",
-      "file:size": 4369946382,
+      "file:checksum": "1220c1ee585d40ae9521bc71fcb4318c6d92b7f98ea9aa54222d22c757983162ca7d",
+      "file:size": 4288187155,
       "href": "../zone=31/utm31.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 31 — 2025 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2025 collection: 6,767,323 predicted field parcels in UTM zone 31, WGS 84, 4.1 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2025 collection: 6,550,005 predicted field parcels in UTM zone 31, WGS 84, 4.0 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    -0.12252321703242564,
-    4.278204943804696,
+    -0.05058917606895166,
+    4.481007057803897,
     6.5409922408410965,
     53.75769351126197
   ],
@@ -30,23 +30,23 @@
       [
         [
           6.5409922408410965,
-          4.278204943804696
+          4.481007057803897
         ],
         [
           6.5409922408410965,
           53.75769351126197
         ],
         [
-          -0.12252321703242564,
+          -0.05058917606895166,
           53.75769351126197
         ],
         [
-          -0.12252321703242564,
-          4.278204943804696
+          -0.05058917606895166,
+          4.481007057803897
         ],
         [
           6.5409922408410965,
-          4.278204943804696
+          4.481007057803897
         ]
       ]
     ],
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2025-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 31 for 2025: 6,767,323 parcels, 191,748 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 31 for 2025: 6,550,005 parcels, 188,759 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2025-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2025-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 6767323,
+    "table:row_count": 6550005,
     "title": "UTM zone 31 — 2025 field boundaries"
   },
   "stac_extensions": [

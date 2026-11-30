@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220095058807adc0f09e29ca52db73f35cdac429331fa717b6cff312cab84fb228a",
-      "file:size": 5451333491,
+      "file:checksum": "1220b80a88017773b296bf2a1af9bfbeda2f37e1f813dadb97a587b02e56a43a0022",
+      "file:size": 5395149910,
       "href": "../zone=32/utm32.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 32 — 2023 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2023 collection: 9,013,874 predicted field parcels in UTM zone 32, WGS 84, 5.1 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2023 collection: 8,874,640 predicted field parcels in UTM zone 32, WGS 84, 5.0 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
     4.83417267956965,
-    -16.259034697680963,
-    12.96371267653645,
+    -16.25029670715979,
+    12.843578741918925,
     65.7827477954275
   ],
   "collection": "ftw-s2-2023",
@@ -29,11 +29,11 @@
     "coordinates": [
       [
         [
-          12.96371267653645,
-          -16.259034697680963
+          12.843578741918925,
+          -16.25029670715979
         ],
         [
-          12.96371267653645,
+          12.843578741918925,
           65.7827477954275
         ],
         [
@@ -42,11 +42,11 @@
         ],
         [
           4.83417267956965,
-          -16.259034697680963
+          -16.25029670715979
         ],
         [
-          12.96371267653645,
-          -16.259034697680963
+          12.843578741918925,
+          -16.25029670715979
         ]
       ]
     ],
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2023-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 32 for 2023: 9,013,874 parcels, 226,210 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 32 for 2023: 8,874,640 parcels, 223,944 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2023-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2023-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 9013874,
+    "table:row_count": 8874640,
     "title": "UTM zone 32 — 2023 field boundaries"
   },
   "stac_extensions": [

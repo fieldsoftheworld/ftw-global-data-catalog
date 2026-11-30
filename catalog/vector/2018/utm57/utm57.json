@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220fddb36cf52aa98b3c90229ce504743c0dce8c5ea514592400aa83157e1e1ffe6",
-      "file:size": 5003204,
+      "file:checksum": "122077c404b19bf602f9f202b987659429e836281baab7bfb480d9073061d5f372ed",
+      "file:size": 1414353,
       "href": "../zone=57/utm57.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 57 — 2018 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2018 collection: 16,239 predicted field parcels in UTM zone 57, WGS 84, 4.8 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2018 collection: 1,755 predicted field parcels in UTM zone 57, WGS 84, 1.3 MiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    155.995717269687,
+    155.99997916519345,
     -9.51007554873673,
-    163.2117575196885,
+    163.15459128068497,
     70.1844218636085
   ],
   "collection": "ftw-s2-2018",
@@ -29,23 +29,23 @@
     "coordinates": [
       [
         [
-          163.2117575196885,
+          163.15459128068497,
           -9.51007554873673
         ],
         [
-          163.2117575196885,
+          163.15459128068497,
           70.1844218636085
         ],
         [
-          155.995717269687,
+          155.99997916519345,
           70.1844218636085
         ],
         [
-          155.995717269687,
+          155.99997916519345,
           -9.51007554873673
         ],
         [
-          163.2117575196885,
+          163.15459128068497,
           -9.51007554873673
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2018-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 57 for 2018: 16,239 parcels, 225 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 57 for 2018: 1,755 parcels, 158 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2018-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2018-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 16239,
+    "table:row_count": 1755,
     "title": "UTM zone 57 — 2018 field boundaries"
   },
   "stac_extensions": [

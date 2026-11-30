@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220832e9c7cc3f1630ff9ade308381978465674e65424db349ac44fb46200bd23ac",
-      "file:size": 3814685,
+      "file:checksum": "12207c7550c07f0e46618741e1eb46ff8fa1179b71ced1997eb3c423ec9f4ea67723",
+      "file:size": 16026,
       "href": "../zone=07/utm07.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 7 — 2022 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2022 collection: 14,960 predicted field parcels in UTM zone 7, WGS 84, 3.6 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2022 collection: 20 predicted field parcels in UTM zone 7, WGS 84, 16 KiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    -144.93056289886962,
-    58.688633355605305,
-    -136.13726168938905,
+    -143.96842528899884,
+    59.23784156175626,
+    -136.38776651798244,
     68.49086772150262
   ],
   "collection": "ftw-s2-2022",
@@ -29,24 +29,24 @@
     "coordinates": [
       [
         [
-          -136.13726168938905,
-          58.688633355605305
+          -136.38776651798244,
+          59.23784156175626
         ],
         [
-          -136.13726168938905,
+          -136.38776651798244,
           68.49086772150262
         ],
         [
-          -144.93056289886962,
+          -143.96842528899884,
           68.49086772150262
         ],
         [
-          -144.93056289886962,
-          58.688633355605305
+          -143.96842528899884,
+          59.23784156175626
         ],
         [
-          -136.13726168938905,
-          58.688633355605305
+          -136.38776651798244,
+          59.23784156175626
         ]
       ]
     ],
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2022-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 7 for 2022: 14,960 parcels, 84 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 7 for 2022: 20 parcels, 0 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2022-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2022-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 14960,
+    "table:row_count": 20,
     "title": "UTM zone 7 — 2022 field boundaries"
   },
   "stac_extensions": [

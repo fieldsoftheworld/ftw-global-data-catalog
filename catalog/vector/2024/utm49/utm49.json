@@ -7,45 +7,45 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "12209d767b97b394f8f7d84e5d22f72789495e5ddec323ee72922205792ad4b83f9e",
-      "file:size": 4416542460,
+      "file:checksum": "1220bf12f2e2913696c6c5168b26affce942edbec8b99b1f39fd399cb66add0b1fc3",
+      "file:size": 4385327424,
       "href": "../zone=49/utm49.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 49 — 2024 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2024 collection: 14,661,914 predicted field parcels in UTM zone 49, WGS 84, 4.1 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2024 collection: 14,601,238 predicted field parcels in UTM zone 49, WGS 84, 4.1 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    107.28582326110148,
+    107.99283483232394,
     -26.94197385508269,
-    115.55563689076365,
-    73.65837082548339
+    114.59085579639506,
+    70.50430540377879
   ],
   "collection": "ftw-s2-2024",
   "geometry": {
     "coordinates": [
       [
         [
-          115.55563689076365,
+          114.59085579639506,
           -26.94197385508269
         ],
         [
-          115.55563689076365,
-          73.65837082548339
+          114.59085579639506,
+          70.50430540377879
         ],
         [
-          107.28582326110148,
-          73.65837082548339
+          107.99283483232394,
+          70.50430540377879
         ],
         [
-          107.28582326110148,
+          107.99283483232394,
           -26.94197385508269
         ],
         [
-          115.55563689076365,
+          114.59085579639506,
           -26.94197385508269
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2024-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 49 for 2024: 14,661,914 parcels, 101,901 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 49 for 2024: 14,601,238 parcels, 100,202 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2024-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2024-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 14661914,
+    "table:row_count": 14601238,
     "title": "UTM zone 49 — 2024 field boundaries"
   },
   "stac_extensions": [

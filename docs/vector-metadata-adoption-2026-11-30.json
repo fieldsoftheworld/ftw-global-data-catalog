@@ -1,0 +1,44 @@
+[
+  {
+    "year": 2018,
+    "documents": 68,
+    "publication_sha256": "f0ed418d57dfd8234e675a390dac3d69634baa203e467b3c65316631c8ede100",
+    "plan_sha256": "0072938e98b39c3ec5b08d23798b7d12ca8493525859c285d0fbd3b65a104f30"
+  },
+  {
+    "year": 2020,
+    "documents": 68,
+    "publication_sha256": "fe2391650e03f48328d8a3dbf5d85ca282dd7f348a734b03e24ac2da38bc482e",
+    "plan_sha256": "87d52ed8d449ea3b43e5a0eca18d9a1f73a595b5d8fdb3a6d64fb3233c2f17a6"
+  },
+  {
+    "year": 2021,
+    "documents": 68,
+    "publication_sha256": "95235196ec836c9587778de173a613c649e4698e2912d91ad428371d37a3e1e2",
+    "plan_sha256": "a4c6f45a0a29c8411ede0702df1e263da0c3b4a7b917bec0ae34aee541a004c3"
+  },
+  {
+    "year": 2022,
+    "documents": 68,
+    "publication_sha256": "b6f5e45e925a9a80db8a0e8dfa4f8bf8a0af6a1fd2e4d56b06a145811f6bc22f",
+    "plan_sha256": "505c1b81195c71de8b0d79ba4bda94b7ca6140c3443be5d0d314b7d1065c3b59"
+  },
+  {
+    "year": 2023,
+    "documents": 68,
+    "publication_sha256": "bb4c135d5e29901a20fe34aa2739b37b683bcb6c0bbca5cc8bab7664e0e0885d",
+    "plan_sha256": "4ac10ad85749b6e8c5f0208d962cb572abae76caee838fcfce3b566d5e84e9e8"
+  },
+  {
+    "year": 2024,
+    "documents": 68,
+    "publication_sha256": "50f6a6a231f5908f3d856465873b5f2538a31a68d066ea9fbd9b31f534299dba",
+    "plan_sha256": "e429d1f9f6add4d45a7b98f8d2a75bdf0e99c01dcd1a1c9a0fe352e6e38f6d77"
+  },
+  {
+    "year": 2025,
+    "documents": 68,
+    "publication_sha256": "a2798e51e2442d171ce897654f9403ec772b420a4d47c16b15ea4bcd02939a6f",
+    "plan_sha256": "b1d570e4e844d3ef8cba8070dc643b5057f137e57fabf2c690c82d60c7ee57e2"
+  }
+]

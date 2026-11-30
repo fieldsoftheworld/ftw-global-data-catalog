@@ -7,45 +7,45 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220d42999a6c8985126b7159c2a581b30bf200b5992dc86e959642e4acca920f974",
-      "file:size": 1148590990,
+      "file:checksum": "1220407fb618614ba19427281dcd483ab789de1802c33240e447fbfab7db3a590d04",
+      "file:size": 1135447512,
       "href": "../zone=54/utm54.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 54 — 2021 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2021 collection: 2,542,859 predicted field parcels in UTM zone 54, WGS 84, 1.1 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2021 collection: 2,508,573 predicted field parcels in UTM zone 54, WGS 84, 1.1 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    137.58261654312568,
+    137.9115016633415,
     -40.118512852675146,
-    145.21507969366516,
-    75.65970320867062
+    145.17299559034993,
+    75.23078576471023
   ],
   "collection": "ftw-s2-2021",
   "geometry": {
     "coordinates": [
       [
         [
-          145.21507969366516,
+          145.17299559034993,
           -40.118512852675146
         ],
         [
-          145.21507969366516,
-          75.65970320867062
+          145.17299559034993,
+          75.23078576471023
         ],
         [
-          137.58261654312568,
-          75.65970320867062
+          137.9115016633415,
+          75.23078576471023
         ],
         [
-          137.58261654312568,
+          137.9115016633415,
           -40.118512852675146
         ],
         [
-          145.21507969366516,
+          145.17299559034993,
           -40.118512852675146
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2021-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 54 for 2021: 2,542,859 parcels, 96,546 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 54 for 2021: 2,508,573 parcels, 95,641 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2021-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2021-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 2542859,
+    "table:row_count": 2508573,
     "title": "UTM zone 54 — 2021 field boundaries"
   },
   "stac_extensions": [

@@ -7,45 +7,45 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220dcbd4b75d83c255bd62de2f4a19b3bc223f374e56fdc8f9d58e3748d5f8daeb7",
-      "file:size": 546439538,
+      "file:checksum": "1220aa39ce530e6b528e7fc90b1234ce66cf8448906beb127a391dd62042e7d56cdd",
+      "file:size": 531924221,
       "href": "../zone=19/utm19.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 19 — 2023 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2023 collection: 943,285 predicted field parcels in UTM zone 19, WGS 84, 521 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2023 collection: 905,982 predicted field parcels in UTM zone 19, WGS 84, 507 MiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    -72.85975686359895,
+    -72.1856939171891,
     -55.13446628594312,
-    -64.60975353258617,
-    79.24266276877114
+    -65.47281804568638,
+    78.87153806749109
   ],
   "collection": "ftw-s2-2023",
   "geometry": {
     "coordinates": [
       [
         [
-          -64.60975353258617,
+          -65.47281804568638,
           -55.13446628594312
         ],
         [
-          -64.60975353258617,
-          79.24266276877114
+          -65.47281804568638,
+          78.87153806749109
         ],
         [
-          -72.85975686359895,
-          79.24266276877114
+          -72.1856939171891,
+          78.87153806749109
         ],
         [
-          -72.85975686359895,
+          -72.1856939171891,
           -55.13446628594312
         ],
         [
-          -64.60975353258617,
+          -65.47281804568638,
           -55.13446628594312
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2023-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 19 for 2023: 943,285 parcels, 34,394 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 19 for 2023: 905,982 parcels, 33,443 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2023-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2023-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 943285,
+    "table:row_count": 905982,
     "title": "UTM zone 19 — 2023 field boundaries"
   },
   "stac_extensions": [

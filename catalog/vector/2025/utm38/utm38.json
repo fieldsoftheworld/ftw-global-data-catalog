@@ -7,45 +7,45 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "12209f89051bd6ad2c01681f60b20a3ab9ff333a02dbb3475ade5b9d71bc45ce9a4d",
-      "file:size": 2583640302,
+      "file:checksum": "12200a323504d72c8702a880e705a52a2a3071ed2646461cb41b14115ec7723bc194",
+      "file:size": 2566424514,
       "href": "../zone=38/utm38.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 38 — 2025 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2025 collection: 4,240,278 predicted field parcels in UTM zone 38, WGS 84, 2.4 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2025 collection: 4,200,130 predicted field parcels in UTM zone 38, WGS 84, 2.4 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    41.77807070728119,
+    41.98719823117925,
     -25.579725450032782,
-    48.79299576651344,
-    66.6845652011455
+    48.41547449057395,
+    66.05179533458877
   ],
   "collection": "ftw-s2-2025",
   "geometry": {
     "coordinates": [
       [
         [
-          48.79299576651344,
+          48.41547449057395,
           -25.579725450032782
         ],
         [
-          48.79299576651344,
-          66.6845652011455
+          48.41547449057395,
+          66.05179533458877
         ],
         [
-          41.77807070728119,
-          66.6845652011455
+          41.98719823117925,
+          66.05179533458877
         ],
         [
-          41.77807070728119,
+          41.98719823117925,
           -25.579725450032782
         ],
         [
-          48.79299576651344,
+          48.41547449057395,
           -25.579725450032782
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2025-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 38 for 2025: 4,240,278 parcels, 220,630 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 38 for 2025: 4,200,130 parcels, 219,634 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2025-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2025-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 4240278,
+    "table:row_count": 4200130,
     "title": "UTM zone 38 — 2025 field boundaries"
   },
   "stac_extensions": [

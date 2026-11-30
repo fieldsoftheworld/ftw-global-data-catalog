@@ -7,45 +7,45 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220eec512490a61815e334b3fe6fa4abcf183faf79a4b3168f114f6e2fa74d08864",
-      "file:size": 3759651,
+      "file:checksum": "1220174f6a86de0a0e0924e10951de72d0ec1eb6adc6b36d60a73949498bc7810ae2",
+      "file:size": 2070720,
       "href": "../zone=05/utm05.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 5 — 2024 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2024 collection: 7,815 predicted field parcels in UTM zone 5, WGS 84, 3.6 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2024 collection: 3,063 predicted field parcels in UTM zone 5, WGS 84, 2.0 MiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    -156.5516133929641,
+    -156.37013346758104,
     -16.85149752269547,
-    -148.40801229449175,
-    67.55957425104629
+    -148.76447776959847,
+    67.50341845588318
   ],
   "collection": "ftw-s2-2024",
   "geometry": {
     "coordinates": [
       [
         [
-          -148.40801229449175,
+          -148.76447776959847,
           -16.85149752269547
         ],
         [
-          -148.40801229449175,
-          67.55957425104629
+          -148.76447776959847,
+          67.50341845588318
         ],
         [
-          -156.5516133929641,
-          67.55957425104629
+          -156.37013346758104,
+          67.50341845588318
         ],
         [
-          -156.5516133929641,
+          -156.37013346758104,
           -16.85149752269547
         ],
         [
-          -148.40801229449175,
+          -148.76447776959847,
           -16.85149752269547
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2024-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 5 for 2024: 7,815 parcels, 192 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 5 for 2024: 3,063 parcels, 129 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2024-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2024-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 7815,
+    "table:row_count": 3063,
     "title": "UTM zone 5 — 2024 field boundaries"
   },
   "stac_extensions": [

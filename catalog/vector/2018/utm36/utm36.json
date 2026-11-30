@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "12200386c2b127278cec3e2a56feb3347c618bd425809cdc19768d4df6dd28b84540",
-      "file:size": 4358683396,
+      "file:checksum": "1220167f3bde943152e6ee53732bf2f29b9ed58e75dbff51e24fd95dd1a345572880",
+      "file:size": 4301309591,
       "href": "../zone=36/utm36.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 36 — 2018 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2018 collection: 8,031,063 predicted field parcels in UTM zone 36, WGS 84, 4.1 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2018 collection: 7,864,689 predicted field parcels in UTM zone 36, WGS 84, 4.0 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    29.906928656828224,
-    -31.29633502754974,
-    37.438115322861606,
+    29.98734918547374,
+    -31.23678729296892,
+    37.407640142280286,
     68.85515734982161
   ],
   "collection": "ftw-s2-2018",
@@ -29,24 +29,24 @@
     "coordinates": [
       [
         [
-          37.438115322861606,
-          -31.29633502754974
+          37.407640142280286,
+          -31.23678729296892
         ],
         [
-          37.438115322861606,
+          37.407640142280286,
           68.85515734982161
         ],
         [
-          29.906928656828224,
+          29.98734918547374,
           68.85515734982161
         ],
         [
-          29.906928656828224,
-          -31.29633502754974
+          29.98734918547374,
+          -31.23678729296892
         ],
         [
-          37.438115322861606,
-          -31.29633502754974
+          37.407640142280286,
+          -31.23678729296892
         ]
       ]
     ],
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2018-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 36 for 2018: 8,031,063 parcels, 327,430 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 36 for 2018: 7,864,689 parcels, 325,075 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2018-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2018-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 8031063,
+    "table:row_count": 7864689,
     "title": "UTM zone 36 — 2018 field boundaries"
   },
   "stac_extensions": [

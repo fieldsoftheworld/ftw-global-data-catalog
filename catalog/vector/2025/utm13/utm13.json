@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220a0f1249a9bc57448db78b045345bfd0b3e1ad0cd86777aca4ab2a75a141facbb",
-      "file:size": 1913970745,
+      "file:checksum": "122008acc1c7c637b73f156028ea574859ebc309cced46bcf52e7f1cf566293c598c",
+      "file:size": 1901783753,
       "href": "../zone=13/utm13.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 13 — 2025 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2025 collection: 2,389,767 predicted field parcels in UTM zone 13, WGS 84, 1.8 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2025 collection: 2,364,826 predicted field parcels in UTM zone 13, WGS 84, 1.8 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    -108.9983397961512,
+    -108.04959319407406,
     17.92688715710396,
-    -100.81764555943576,
+    -101.15102693119584,
     73.69948427137548
   ],
   "collection": "ftw-s2-2025",
@@ -29,23 +29,23 @@
     "coordinates": [
       [
         [
-          -100.81764555943576,
+          -101.15102693119584,
           17.92688715710396
         ],
         [
-          -100.81764555943576,
+          -101.15102693119584,
           73.69948427137548
         ],
         [
-          -108.9983397961512,
+          -108.04959319407406,
           73.69948427137548
         ],
         [
-          -108.9983397961512,
+          -108.04959319407406,
           17.92688715710396
         ],
         [
-          -100.81764555943576,
+          -101.15102693119584,
           17.92688715710396
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2025-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 13 for 2025: 2,389,767 parcels, 297,649 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 13 for 2025: 2,364,826 parcels, 296,761 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2025-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2025-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 2389767,
+    "table:row_count": 2364826,
     "title": "UTM zone 13 — 2025 field boundaries"
   },
   "stac_extensions": [

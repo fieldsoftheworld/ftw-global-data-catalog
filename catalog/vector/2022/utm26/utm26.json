@@ -7,45 +7,45 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220bff6caca061be251001790824bd565264df5438c0dec39ac3974df6df2b566e7",
-      "file:size": 26635169,
+      "file:checksum": "12207948fdaa817eb25593cccbcd40fd790498bd7ce14a1b7b6ae1b6973fdf391235",
+      "file:size": 22201416,
       "href": "../zone=26/utm26.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 26 — 2022 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2022 collection: 65,313 predicted field parcels in UTM zone 26, WGS 84, 25 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2022 collection: 48,296 predicted field parcels in UTM zone 26, WGS 84, 21 MiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
     -28.817671324091183,
     14.895733457234435,
-    -21.592633055203407,
-    71.17282491499282
+    -21.848255075286296,
+    71.09409185286323
   ],
   "collection": "ftw-s2-2022",
   "geometry": {
     "coordinates": [
       [
         [
-          -21.592633055203407,
+          -21.848255075286296,
           14.895733457234435
         ],
         [
-          -21.592633055203407,
-          71.17282491499282
+          -21.848255075286296,
+          71.09409185286323
         ],
         [
           -28.817671324091183,
-          71.17282491499282
+          71.09409185286323
         ],
         [
           -28.817671324091183,
           14.895733457234435
         ],
         [
-          -21.592633055203407,
+          -21.848255075286296,
           14.895733457234435
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2022-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 26 for 2022: 65,313 parcels, 640 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 26 for 2022: 48,296 parcels, 546 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2022-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2022-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 65313,
+    "table:row_count": 48296,
     "title": "UTM zone 26 — 2022 field boundaries"
   },
   "stac_extensions": [

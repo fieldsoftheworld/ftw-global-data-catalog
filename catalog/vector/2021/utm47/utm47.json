@@ -7,46 +7,46 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220a2b3d877db7f6b79ff9dd6fcf49abdc31a9026200e4547d10a27975f9db48a13",
-      "file:size": 3785501926,
+      "file:checksum": "122053fd8a96d4db8f061d03113c03fd93c62fc1c6868b28658aa1640d9c0aac1e15",
+      "file:size": 3735161577,
       "href": "../zone=47/utm47.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 47 — 2021 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2021 collection: 10,542,243 predicted field parcels in UTM zone 47, WGS 84, 3.5 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2021 collection: 10,437,766 predicted field parcels in UTM zone 47, WGS 84, 3.5 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    95.22929291586864,
-    -3.61190440493639,
-    103.74222165149791,
-    71.17170281401074
+    95.99658773279049,
+    -3.5953548299670253,
+    102.35413883080636,
+    70.90656992138186
   ],
   "collection": "ftw-s2-2021",
   "geometry": {
     "coordinates": [
       [
         [
-          103.74222165149791,
-          -3.61190440493639
+          102.35413883080636,
+          -3.5953548299670253
         ],
         [
-          103.74222165149791,
-          71.17170281401074
+          102.35413883080636,
+          70.90656992138186
         ],
         [
-          95.22929291586864,
-          71.17170281401074
+          95.99658773279049,
+          70.90656992138186
         ],
         [
-          95.22929291586864,
-          -3.61190440493639
+          95.99658773279049,
+          -3.5953548299670253
         ],
         [
-          103.74222165149791,
-          -3.61190440493639
+          102.35413883080636,
+          -3.5953548299670253
         ]
       ]
     ],
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2021-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 47 for 2021: 10,542,243 parcels, 100,116 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 47 for 2021: 10,437,766 parcels, 97,777 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2021-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2021-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 10542243,
+    "table:row_count": 10437766,
     "title": "UTM zone 47 — 2021 field boundaries"
   },
   "stac_extensions": [

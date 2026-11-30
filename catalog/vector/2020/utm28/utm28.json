@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "12203fa4f3ba59524d59b1f1c7417c3b151febde8af05978cf962eae0f41ded3d520",
-      "file:size": 257495320,
+      "file:checksum": "1220f182d6bebf5eda605571d80ff4aab930b7c8f43e77f0b352dea867f5a32585db",
+      "file:size": 242418012,
       "href": "../zone=28/utm28.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 28 — 2020 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2020 collection: 658,358 predicted field parcels in UTM zone 28, WGS 84, 246 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2020 collection: 616,462 predicted field parcels in UTM zone 28, WGS 84, 231 MiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
     -18.00271043111421,
     -7.97399346695245,
-    -11.200213761726081,
+    -11.72195981175206,
     66.25531712275874
   ],
   "collection": "ftw-s2-2020",
@@ -29,11 +29,11 @@
     "coordinates": [
       [
         [
-          -11.200213761726081,
+          -11.72195981175206,
           -7.97399346695245
         ],
         [
-          -11.200213761726081,
+          -11.72195981175206,
           66.25531712275874
         ],
         [
@@ -45,7 +45,7 @@
           -7.97399346695245
         ],
         [
-          -11.200213761726081,
+          -11.72195981175206,
           -7.97399346695245
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2020-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 28 for 2020: 658,358 parcels, 10,832 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 28 for 2020: 616,462 parcels, 10,316 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2020-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2020-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 658358,
+    "table:row_count": 616462,
     "title": "UTM zone 28 — 2020 field boundaries"
   },
   "stac_extensions": [

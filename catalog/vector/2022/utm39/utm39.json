@@ -7,45 +7,45 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "12208d03bce578822cb0792e5a7274f68502c195642fd6930bdc64a7232e4d0ccc8f",
-      "file:size": 1149517466,
+      "file:checksum": "12203dad62c6f84af67beae683265a87499abd9a38cac76b26efd95a51a8b4f999e5",
+      "file:size": 1131202806,
       "href": "../zone=39/utm39.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 39 — 2022 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2022 collection: 2,044,352 predicted field parcels in UTM zone 39, WGS 84, 1.1 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2022 collection: 1,988,287 predicted field parcels in UTM zone 39, WGS 84, 1.1 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
     47.984609399803475,
     -21.86589553753144,
-    56.50235854563485,
-    72.07296520158391
+    56.050795076037105,
+    72.06162311203227
   ],
   "collection": "ftw-s2-2022",
   "geometry": {
     "coordinates": [
       [
         [
-          56.50235854563485,
+          56.050795076037105,
           -21.86589553753144
         ],
         [
-          56.50235854563485,
-          72.07296520158391
+          56.050795076037105,
+          72.06162311203227
         ],
         [
           47.984609399803475,
-          72.07296520158391
+          72.06162311203227
         ],
         [
           47.984609399803475,
           -21.86589553753144
         ],
         [
-          56.50235854563485,
+          56.050795076037105,
           -21.86589553753144
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2022-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 39 for 2022: 2,044,352 parcels, 86,478 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 39 for 2022: 1,988,287 parcels, 85,620 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2022-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2022-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 2044352,
+    "table:row_count": 1988287,
     "title": "UTM zone 39 — 2022 field boundaries"
   },
   "stac_extensions": [

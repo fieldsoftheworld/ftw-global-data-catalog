@@ -7,45 +7,45 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220be54d7ecd38fca7ea84f3ee80804db0f4730bdf3a80a0d0187b4d1b84a7fc9c5",
-      "file:size": 2578626094,
+      "file:checksum": "1220d6a7480b78c6fc8d202fba9d8e2b95424d36077ff2e04945f4a642f16fdc4d82",
+      "file:size": 2545100801,
       "href": "../zone=37/utm37.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 37 — 2024 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2024 collection: 4,268,967 predicted field parcels in UTM zone 37, WGS 84, 2.4 GiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2024 collection: 4,171,042 predicted field parcels in UTM zone 37, WGS 84, 2.4 GiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
-    35.96749880632046,
+    35.982428081356794,
     -18.584426197727055,
-    42.89674667256033,
-    65.48908537500789
+    42.734229739523016,
+    65.45089988539118
   ],
   "collection": "ftw-s2-2024",
   "geometry": {
     "coordinates": [
       [
         [
-          42.89674667256033,
+          42.734229739523016,
           -18.584426197727055
         ],
         [
-          42.89674667256033,
-          65.48908537500789
+          42.734229739523016,
+          65.45089988539118
         ],
         [
-          35.96749880632046,
-          65.48908537500789
+          35.982428081356794,
+          65.45089988539118
         ],
         [
-          35.96749880632046,
+          35.982428081356794,
           -18.584426197727055
         ],
         [
-          42.89674667256033,
+          42.734229739523016,
           -18.584426197727055
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2024-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 37 for 2024: 4,268,967 parcels, 267,583 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 37 for 2024: 4,171,042 parcels, 266,043 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2024-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2024-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 4268967,
+    "table:row_count": 4171042,
     "title": "UTM zone 37 — 2024 field boundaries"
   },
   "stac_extensions": [

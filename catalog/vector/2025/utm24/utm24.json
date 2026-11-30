@@ -7,21 +7,21 @@
           "title": "S3 URI via the Source Cooperative data proxy (endpoint data.source.coop, anonymous read)"
         }
       },
-      "file:checksum": "1220b73413a7df78cb17f4d84e689a8b03c14e1a581e72caead5f9456f5d924545e7",
-      "file:size": 455646588,
+      "file:checksum": "12205f2ce79a1933aeb295f690fae6b65e06781e8080b53a2a021afdd111f0684bbc",
+      "file:size": 445554432,
       "href": "../zone=24/utm24.parquet",
       "roles": [
         "data"
       ],
       "title": "UTM zone 24 — 2025 field boundaries (GeoParquet)",
-      "description": "One zone partition of the 2025 collection: 820,307 predicted field parcels in UTM zone 24, WGS 84, 435 MiB. Columns are described in this item's `table:columns`.",
+      "description": "One zone partition of the 2025 collection: 799,274 predicted field parcels in UTM zone 24, WGS 84, 425 MiB. Columns are described in this item's `table:columns`.",
       "type": "application/vnd.apache.parquet"
     }
   },
   "bbox": [
     -41.910180826574475,
     -22.45003728406805,
-    -35.69748286650158,
+    -35.69865285686837,
     -2.8421779867023766
   ],
   "collection": "ftw-s2-2025",
@@ -29,11 +29,11 @@
     "coordinates": [
       [
         [
-          -35.69748286650158,
+          -35.69865285686837,
           -22.45003728406805
         ],
         [
-          -35.69748286650158,
+          -35.69865285686837,
           -2.8421779867023766
         ],
         [
@@ -45,7 +45,7 @@
           -22.45003728406805
         ],
         [
-          -35.69748286650158,
+          -35.69865285686837,
           -22.45003728406805
         ]
       ]
@@ -72,7 +72,7 @@
   ],
   "properties": {
     "datetime": "2025-01-01T00:00:00Z",
-    "description": "Predicted field boundaries falling in UTM zone 24 for 2025: 820,307 parcels, 27,743 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
+    "description": "Predicted field boundaries falling in UTM zone 24 for 2025: 799,274 parcels, 26,912 km² of field area, in one cloud-native GeoParquet file. Part of [Fields of the World](https://fieldsofthe.world) — agricultural field boundaries delineated from Sentinel-2 imagery. Columns: id, collection, geometry, bbox, metrics:area, metrics:perimeter, score, determination:datetime, determination:method — see `table:columns` for definitions.",
     "end_datetime": "2025-12-31T23:59:59Z",
     "proj:code": "EPSG:4326",
     "start_datetime": "2025-01-01T00:00:00Z",
@@ -123,7 +123,7 @@
         "type": "string"
       }
     ],
-    "table:row_count": 820307,
+    "table:row_count": 799274,
     "title": "UTM zone 24 — 2025 field boundaries"
   },
   "stac_extensions": [

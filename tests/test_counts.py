@@ -167,6 +167,11 @@ for name, text, pattern in [
 ]:
     agrees(text, pattern, total, name)
 
+for name in ("README.md", "vector/README.md", "catalog.json", "vector/catalog.json"):
+    path = PUBLISH_DIR / name
+    text = json.loads(path.read_text())["description"] if path.suffix == ".json" else path.read_text()
+    agrees(text, r"([\d,]+) predicted field-boundary records", total, str(path))
+
 for name, pattern in [
     ("README.md", r"([\d,]+) predicted agricultural field"),
     ("pipeline/README.md", r"([\d,]+) field polygons"),
