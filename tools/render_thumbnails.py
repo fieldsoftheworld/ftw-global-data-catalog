@@ -7,9 +7,9 @@ the bucket, and this renders one against the other through
 [chiitiler](https://github.com/Kanahiro/chiitiler) (MapLibre GL Native,
 server-side).
 
-Years rotate through the four styles, so a row of cards reads as nine years of
-one dataset rather than nine copies of one image. STYLE_BY_YEAR records the
-assignment; `tools/build_vector_items.py` reads it back to title the asset.
+All years use field coverage with the same fixed bins and frame, so colors
+mean the same thing across cards. Other styles remain selectable within each
+collection. `tools/build_vector_items.py` reads STYLE_BY_YEAR to title the asset.
 
 Start the renderer first (Node 24.12 or newer, for `node:sqlite`):
 
@@ -30,8 +30,6 @@ then stamped. Re-run `tools/build_vector_items.py` afterwards to refresh
 `file:size` and `file:checksum`, and `tests/test_thumbnails.py` to check that
 each image really is its own style's render.
 """
-from __future__ import annotations
-
 import argparse
 import json
 import sys
@@ -45,19 +43,9 @@ from png_stats import diff_fraction  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 VECTOR = ROOT / "catalog" / "vector"
 
-# One style per year, cycling the four the catalog publishes. Coverage leads
-# because it is the default style and the one the earlier thumbnails used.
-STYLE_BY_YEAR = {
-    2017: "coverage",
-    2018: "count",
-    2019: "avg-size",
-    2020: "coverage",
-    2021: "field-prob",
-    2022: "count",
-    2023: "avg-size",
-    2024: "coverage",
-    2025: "field-prob",
-}
+# Shared card metric; never rotate quantities by year.
+STYLE_BY_YEAR = {year: "coverage" for year in range(2017, 2026)}
+STYLE_NAMES = ("count", "coverage", "avg-size", "field-prob")
 
 # The data's own extent. Antarctica and the high Arctic hold no fields, and
 # cropping them keeps the populated latitudes legible in a small card.
@@ -78,7 +66,11 @@ def pmtiles_zooms(url: str) -> tuple[int, int]:
         url, headers={"Range": "bytes=0-126", "User-Agent": UA}
     )
     with urllib.request.urlopen(request, timeout=60) as resp:
-        header = resp.read()
+        if resp.status != 206:
+            raise ValueError(f"{url}: server did not honor the header range")
+        header = resp.read(128)
+    if len(header) != 127:
+        raise ValueError(f"{url}: expected a 127-byte header")
     if header[:7] != b"PMTiles":
         raise ValueError(f"{url}: not a PMTiles archive")
     return header[100], header[101]

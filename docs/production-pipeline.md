@@ -75,3 +75,18 @@ not regenerate, upload or delete any data. Retained proof hashes are recorded in
 Use current public bytes in staging, inspect the diff, and publish only those four
 files with conditional writes. Do not publish an entire stale checkout to update
 one number. Full catalog gates must still pass before merging metadata changes.
+
+## Comparable year-card previews
+
+Portolan cards now all show field coverage using the same fixed bins (2, 10,
+25, 50 and 75 percent), palette and world frame. The previous renderer rotated
+coverage, count, average size and model score across years; those cards were not
+comparable. All four styles remain available within each collection.
+
+`tools/render_thumbnails.py` renders the common coverage metric from existing
+PMTiles. `tools/refresh_vector_previews.py` stamps only thumbnail metadata, without
+regenerating collection links or counts. Run `tests/test_thumbnails.py` to check
+image dimensions, ink, actual palette and checksums. Deploy only reviewed preview
+images and collection metadata with conditional writes and byte readback.
+Historical production render adapters pin their old renderer; do not replay them
+as the current card-render workflow. No polygon or PMTiles rebuild is needed.

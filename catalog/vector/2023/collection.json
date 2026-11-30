@@ -91,14 +91,14 @@
       "type": "application/vnd.mapbox.style+json"
     },
     "thumbnail": {
-      "file:checksum": "12206c7723ece3e018118b8a234923881bb43053cf96c40bcf8ba47d47a1823442e6",
-      "file:size": 387955,
+      "file:checksum": "1220f413ac84c6204e078d46ad18bd82635ad552eb2d670e536f811ccc7f5516fe83",
+      "file:size": 249071,
       "href": "./thumbnail.png",
       "roles": [
         "thumbnail"
       ],
-      "title": "Fields 2023 rendered with the mean field size style",
-      "description": "Global preview of the 2023 fields, rendered from this collection's PMTiles with the mean field size style (`styles/avg-size`).",
+      "title": "Fields 2023 rendered with the field coverage style",
+      "description": "Global preview of the 2023 fields, rendered from this collection's PMTiles with the field coverage style (`styles/coverage`).",
       "type": "image/png"
     },
     "webcells-a5r10": {

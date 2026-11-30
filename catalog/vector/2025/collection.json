@@ -91,14 +91,14 @@
       "type": "application/vnd.mapbox.style+json"
     },
     "thumbnail": {
-      "file:checksum": "1220d5088b57f36d45ce7cb4584e8d72363df2ef9fc2c02d8e0ceaa411a45a20c5e9",
-      "file:size": 312780,
+      "file:checksum": "12200addc0c2ac571d74a0bc207d7f81215148a788550f431b405475192c2b7e0411",
+      "file:size": 249527,
       "href": "./thumbnail.png",
       "roles": [
         "thumbnail"
       ],
-      "title": "Fields 2025 rendered with the field probability style",
-      "description": "Global preview of the 2025 fields, rendered from this collection's PMTiles with the field probability style (`styles/field-prob`).",
+      "title": "Fields 2025 rendered with the field coverage style",
+      "description": "Global preview of the 2025 fields, rendered from this collection's PMTiles with the field coverage style (`styles/coverage`).",
       "type": "image/png"
     },
     "webcells-a5r10": {

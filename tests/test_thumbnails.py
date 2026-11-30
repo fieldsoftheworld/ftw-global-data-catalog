@@ -36,7 +36,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from png_stats import dimensions, histogram  # noqa: E402
 from publish import load_config  # noqa: E402
-from render_thumbnails import STYLE_BY_YEAR  # noqa: E402
+from render_thumbnails import STYLE_BY_YEAR, STYLE_NAMES  # noqa: E402
 
 config = load_config()
 BASE = ROOT / config["publish_dir"]
@@ -158,6 +158,8 @@ def claimed_style(year: int, doc: dict) -> str | None:
 
 def check_vector_thumbnails() -> int:
     """One frame across the nine, and each one its own style's render."""
+    if set(STYLE_BY_YEAR.values()) != {"coverage"}:
+        errors.append("All year cards must use the common field-coverage metric")
     frames: dict[tuple[int, int], list[int]] = {}
     checked = 0
     for year in sorted(STYLE_BY_YEAR):
@@ -203,7 +205,7 @@ def check_vector_thumbnails() -> int:
         scores = {
             other: sum(1 for c in palette(year, other)
                        if counts.get(c, 0) >= floor)
-            for other in sorted(STYLE_BY_YEAR.values())
+            for other in STYLE_NAMES
         }
         mine = scores[name]
         rivals = {k: v for k, v in scores.items() if k != name and v >= mine}

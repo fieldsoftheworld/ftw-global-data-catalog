@@ -91,14 +91,14 @@
       "type": "application/vnd.mapbox.style+json"
     },
     "thumbnail": {
-      "file:checksum": "1220fac0a858c583f59fb853c38bb69f421346a798a2359dd7757cd590330d1ab78b",
-      "file:size": 302949,
+      "file:checksum": "122089ed1e8dbaebab635b961e39fe6490643e757216425f00d246cc1e3326fc2578",
+      "file:size": 247037,
       "href": "./thumbnail.png",
       "roles": [
         "thumbnail"
       ],
-      "title": "Fields 2018 rendered with the field count style",
-      "description": "Global preview of the 2018 fields, rendered from this collection's PMTiles with the field count style (`styles/count`).",
+      "title": "Fields 2018 rendered with the field coverage style",
+      "description": "Global preview of the 2018 fields, rendered from this collection's PMTiles with the field coverage style (`styles/coverage`).",
       "type": "image/png"
     },
     "webcells-a5r10": {

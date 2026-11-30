@@ -91,14 +91,14 @@
       "type": "application/vnd.mapbox.style+json"
     },
     "thumbnail": {
-      "file:checksum": "1220854506696a79ce648257c0d78207d06a7a2891008799eedf06829fed061cc685",
-      "file:size": 302424,
+      "file:checksum": "122054808249d5170af1975a2e6ecde08f88da8bc3d5b49bcc0f73e810ec28bac2e6",
+      "file:size": 245803,
       "href": "./thumbnail.png",
       "roles": [
         "thumbnail"
       ],
-      "title": "Fields 2022 rendered with the field count style",
-      "description": "Global preview of the 2022 fields, rendered from this collection's PMTiles with the field count style (`styles/count`).",
+      "title": "Fields 2022 rendered with the field coverage style",
+      "description": "Global preview of the 2022 fields, rendered from this collection's PMTiles with the field coverage style (`styles/coverage`).",
       "type": "image/png"
     },
     "webcells-a5r10": {

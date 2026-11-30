@@ -599,13 +599,13 @@
     "thumbnail": {
       "href": "./thumbnail.png",
       "type": "image/png",
-      "title": "Fields 2019 rendered with the mean field size style",
-      "description": "Global preview of the 2019 fields, rendered from this collection's PMTiles with the mean field size style (`styles/avg-size`).",
+      "title": "Fields 2019 rendered with the field coverage style",
+      "description": "Global preview of the 2019 fields, rendered from this collection's PMTiles with the field coverage style (`styles/coverage`).",
       "roles": [
         "thumbnail"
       ],
-      "file:size": 264001,
-      "file:checksum": "1220a8e9765524b91f9e9faaacb4a67f31c586c9252a1c66b8ad6f87623c4c7dfadc"
+      "file:size": 207571,
+      "file:checksum": "12206924a07862e80fe30509510f58e1ada3df51dd4430331d31d20442a2b59668ca"
     },
     "mirror": {
       "href": "./items.parquet",
