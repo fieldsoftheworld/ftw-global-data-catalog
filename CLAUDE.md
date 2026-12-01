@@ -39,7 +39,7 @@ exploration/search subagents; keep Opus (the default) for implementation and rev
   at `raster/{year}/`; user ruling 2026-10-02). `{ZZ}`/`{GZD}` come from the
   tile key: `01KFS_0_0` → `zone=01/gzd=01K/`. The inference pipeline emits
   the raster hierarchy directly — new generations never need a relayout.
-- The raster item tree (67,197 items + 3,690 zone/GZD catalogs) is
+- The raster item tree (117,023 items + 5,000 zone/GZD catalogs as of 2026-11-30) is
   **generated, not committed** (user ruling 2026-10-03; gitignored as
   `catalog/raster/*/zone=*/`). Rebuild it with `tools/build_raster_items.py`,
   in the order `items` → `collections` → `mirror`; `tools/publish.py` walks

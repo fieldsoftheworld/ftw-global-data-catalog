@@ -316,6 +316,10 @@ rashid's containment helpers cost (nodes × catalog-or-collection nodes):
 | flat, 3 years | 22,590 | 13 | 95 s |
 | grouped, 1 year | 8,068 | 423 | 124 s |
 | **grouped, 9 years (this catalog)** | **71,448** | **3,711** | **2 h 54 min** |
+| grouped, 9 years, 2026-11-30 tree | 122,572 | 5,021 | 6 h 24 min (peak 4.0 GB) |
+
+rashid 0.4.0 checks the same 122,572-file tree in 7 min 41 s (peak 6.1 GB,
+2026-12-01), so the superlinear cost below is a 0.1.x property.
 
 The flat rows are linear in file count, because their structural-node count
 never moves. The grouped rows are not: one grouped year is 4× slower than a

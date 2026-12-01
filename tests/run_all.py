@@ -20,6 +20,7 @@ TESTS = [
     "test_adopt_vector_release.py",
     "test_readme_images.py",
     "test_build_vector_items.py",
+    "test_build_raster_items.py",
     "test_thumbnails.py",
     "test_publish.py",
     "test_upload_data.py",
