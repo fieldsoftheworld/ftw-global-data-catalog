@@ -742,6 +742,11 @@ def build_raster_catalog(stats: dict[int, dict]) -> dict:
 
 # ── items ────────────────────────────────────────────────────────────────────
 
+def _frac(value: float | None) -> float | None:
+    """A per-tile pixel fraction, or None where the index has no value (e.g. no cropland coverage)."""
+    return None if value is None else round(value, 6)
+
+
 def item_properties(row: dict, header: dict) -> dict:
     year, tile = row["year"], row["tile_key"]
     transform = header["transform"]
@@ -768,9 +773,9 @@ def item_properties(row: dict, header: dict) -> dict:
         "proj:transform": transform,
         "proj:bbox": proj_bbox,
         "ftw:tile_key": tile,
-        "ftw:field_frac": round(row["field_frac"], 6),
-        "ftw:boundary_frac": round(row["boundary_frac"], 6),
-        "ftw:cropland_frac": round(row["cropland_frac"], 6),
+        "ftw:field_frac": _frac(row["field_frac"]),
+        "ftw:boundary_frac": _frac(row["boundary_frac"]),
+        "ftw:cropland_frac": _frac(row["cropland_frac"]),
         "ftw:model": header.get("model") or MODEL,
     }
     if header.get("source_items"):
@@ -1042,6 +1047,15 @@ def apply_gdal_env() -> None:
         os.environ.setdefault(key, value)
 
 
+def parse_source_items(tag: str | None) -> list[str] | None:
+    """The COG's ``source_items`` tag: a JSON list (original run) or comma list (2026-11)."""
+    if not tag:
+        return None
+    if tag.lstrip().startswith("["):
+        return json.loads(tag)
+    return [s.strip() for s in tag.split(",") if s.strip()]
+
+
 def read_header(url: str) -> dict:
     """Shape, CRS and transform from one COG's header, over the network."""
     import rasterio
@@ -1059,9 +1073,8 @@ def read_header(url: str) -> dict:
             "descriptions": list(ds.descriptions),
             "overviews": list(ds.overviews(1)),
             "model": (ds.tags() or {}).get("model"),
-            "source_items": json.loads(
-                (ds.tags() or {}).get("source_items") or "null"
-            ),
+            "source_items": parse_source_items(
+                (ds.tags() or {}).get("source_items")),
         }
 
 
