@@ -407,7 +407,7 @@ would reserve 40G for tasks that mostly need 1 GB.
 
 | job | per task | measured |
 | --- | --- | --- |
-| `outlines.sbatch`, one worker | 2 CPUs, 26G, 8 h | 17.5 GB MaxRSS, ~24 min a tile with `fbp.run_windowed` on fbp 0.2.0; 0.3.0 cuts `run_windowed` peak by 3.4–4.0 GB (15TVG, 48SXG), so re-measure before lowering 26G |
+| `outlines.sbatch`, one worker | 1 CPU, 24G, 8 h | fbp 0.3.0 on 6 dense 2025 tiles: 9.9–20.3 GB MaxRSS (0.2.0: 10.1–21.6), 18–33 min a tile; rerun an OOM shard with more `--mem` |
 | `simplify.sbatch` < 40 MB, 32 tasks | 1 CPU, 2G | 38 MB file: 0.9 GB, 11 s |
 | `simplify.sbatch` 40-200 MB, 16 tasks | 1 CPU, 8G | about 25 times the file size |
 | `simplify.sbatch` >= 200 MB, 8 tasks | 1 CPU, 40G | 931 MB file (largest of 2025): 23.5 GB, 3 min |
