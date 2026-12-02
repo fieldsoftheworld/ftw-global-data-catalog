@@ -11,7 +11,7 @@ RECIPE = "prob10-holes100-v1"
 
 
 def fill_holes_indexed(inst, max_area):
-    """Same four-connected/single-owner/strict-area rule as fbp 0.2.0.
+    """Same four-connected/single-owner/strict-area rule as fbp 0.3.0 (unchanged since 0.2.0).
 
     Bound each component scan to its bounding box instead of repeatedly scanning
     the full production raster. Owner lookup always uses the original labels.
@@ -73,7 +73,7 @@ def configure():
     import fbp
     import fbp.core.postprocess as post
 
-    assert importlib.metadata.version("ftw-fbp") == "0.2.0"
+    assert importlib.metadata.version("ftw-fbp") == "0.3.0"
     assert fbp.FTW_2E.min_mean_field_probability == 0.25
     assert fbp.FTW_2E.fill_holes_px == 0
     assert fbp.FTW_2E.min_area_m2 == 900
@@ -87,7 +87,7 @@ def configure():
     original_sha = hashlib.sha256(Path(post.__file__).read_bytes()).hexdigest()
     assert (
         original_sha
-        == "495c873285a410246a6cb9c5500db81de4e9b03d38d2106b147fc90ae365aa58"
+        == "f1099619e142279e9a0dfccf2414570169c64272f4fd82b33bf116891d5e3923"
     )
     post.fill_holes = fill_holes_indexed
     stamp = {

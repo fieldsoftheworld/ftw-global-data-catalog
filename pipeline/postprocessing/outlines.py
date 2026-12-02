@@ -39,6 +39,7 @@ from scipy import ndimage as ndi
 from context import aux_rasters
 from ownership import SQUARES, load_squares, squares_digest, zone_keeps
 from pool_utils import drain, exit_on_failures, retry_io_failures
+from score_levels import class_map
 
 PX_M2 = 6.25
 
@@ -48,20 +49,6 @@ PX_M2 = 6.25
 #: is unsafe), and a spawned child re-imports this module, which sets the single-thread
 #: BLAS/GDAL environment.
 MP_CONTEXT = multiprocessing.get_context("spawn")
-
-
-def class_map(u8: np.ndarray, rows: int = 2048) -> tuple[np.ndarray, np.ndarray]:
-    """uint8 argmax classes and float16 (background, field, boundary) probabilities of a
-    window of the scores, built in row blocks so no float32 copy of the window exists."""
-    _, h, w = u8.shape
-    seg = np.empty((h, w), np.uint8)
-    prob = np.empty((3, h, w), np.float16)
-    for r in range(0, h, rows):
-        pf, pb = u8[:, r : r + rows].astype(np.float32) / 255
-        p = np.stack([np.clip(1 - pf - pb, 0, 1), pf, pb]).astype(np.float16)
-        prob[:, r : r + rows] = p
-        seg[r : r + rows] = p.argmax(0)
-    return seg, prob
 
 
 class ScoreWindows:
