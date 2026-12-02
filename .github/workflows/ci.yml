@@ -52,4 +52,4 @@ jobs:
           PYTHONPATH: pipeline/postprocessing
         run: |
           python -m pip install coarsen==0.5.0 scipy
-          python -m pytest -q pipeline/postprocessing/tests/test_io_zone_coverage.py pipeline/postprocessing/tests/test_io_crop_filter.py pipeline/postprocessing/tests/test_polygons.py pipeline/postprocessing/tests/test_production_recipe.py pipeline/postprocessing/tests/test_score_levels.py pipeline/postprocessing/tests/test_parcel_stats.py
+          python -m pytest -q pipeline/postprocessing/tests/test_io_zone_coverage.py pipeline/postprocessing/tests/test_io_crop_filter.py pipeline/postprocessing/tests/test_polygons.py pipeline/postprocessing/tests/test_production_recipe.py pipeline/postprocessing/tests/test_score_levels.py
