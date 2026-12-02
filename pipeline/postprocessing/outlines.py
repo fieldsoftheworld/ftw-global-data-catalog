@@ -38,6 +38,7 @@ from scipy import ndimage as ndi
 
 from context import aux_rasters
 from ownership import SQUARES, load_squares, squares_digest, zone_keeps
+from parcel_stats import keep_mask, parcel_attrs
 from pool_utils import drain, exit_on_failures, retry_io_failures
 from score_levels import class_map
 
@@ -80,59 +81,6 @@ class _ScoreView:
     def __getitem__(self, key: tuple) -> np.ndarray:
         arr = self.src.window(*key[-2:])[self.which]
         return arr[key[0]] if len(key) == 3 else arr
-
-
-def parcel_attrs(inst: np.ndarray, read, aux: dict, n_id: int, rows: int = 2048):
-    """Pixel count, centroid row and column, and the per-parcel means of the label image.
-
-    ``read(r0, r1)`` returns the (2, r1 - r0, W) uint8 scores of a row strip. Sums are taken
-    in row strips, so neither the scores nor the per-pixel index arrays cover the whole tile.
-    """
-    keys = ("pf", "pb", "nod1", "nod3", "water", "crops", "slope", "steep", "dem", "y", "x")
-    tot = {k: np.zeros(n_id) for k in keys}
-    cnt = np.zeros(n_id)
-    for r in range(0, inst.shape[0], rows):
-        lab = inst[r : r + rows]
-        m = lab > 0
-        if not m.any():
-            continue
-        u8 = read(r, r + lab.shape[0])
-        idx = lab[m]
-        rr, cc = np.nonzero(m)
-        rr += r
-        q16 = aux["nod"][np.minimum(rr // 16, aux["nod"].shape[0] - 1),
-                         np.minimum(cc // 16, aux["nod"].shape[1] - 1)]
-        a30 = (np.minimum(rr // 12, aux["dem"].shape[0] - 1),
-               np.minimum(cc // 12, aux["dem"].shape[1] - 1))
-        slope = aux["slope"][a30]
-        with np.errstate(invalid="ignore"):
-            steep = (slope > 30).astype(np.float64)
-        vals = {
-            "pf": u8[0][m] / 255.0, "pb": u8[1][m] / 255.0,
-            "nod1": q16 >= 1, "nod3": q16 >= 3, "water": aux["water"][a30],
-            "crops": aux["crops"][a30], "slope": slope, "steep": steep, "dem": aux["dem"][a30],
-            "y": rr, "x": cc,
-        }
-        cnt += np.bincount(idx, minlength=n_id)
-        for k, v in vals.items():
-            tot[k] += np.bincount(idx, v, n_id)
-    with np.errstate(invalid="ignore", divide="ignore"):
-        mean = {k: v / cnt for k, v in tot.items()}
-    attrs = {
-        "pf_mean": mean["pf"],
-        "pb_mean": mean["pb"],
-        "frac_nodata_1q": mean["nod1"],
-        "frac_nodata_3q": mean["nod3"],
-        "frac_water": mean["water"],
-        "frac_crops_ever": mean["crops"],
-        # Without DEM coverage the slope is unknown, not flat. bincount propagates NaN into
-        # slope_mean, and the steep share is masked to match (nan_to_num here would report
-        # coastal parcels as 0 degrees).
-        "slope_mean": mean["slope"],
-        "frac_slope_gt30": np.where(np.isnan(mean["slope"]), np.nan, mean["steep"]),
-        "elev_mean": mean["dem"],
-    }
-    return cnt, mean["y"], mean["x"], attrs
 
 
 #: Method id of the published 2017-2025 vectors, recorded in every outline stamp and fingerprint.
@@ -546,13 +494,24 @@ def _run_tile(
                 y1 = max(sl[i - 1][0].stop for i in ids)
                 x0 = min(sl[i - 1][1].start for i in ids)
                 x1 = max(sl[i - 1][1].stop for i in ids)
-                lut = np.zeros(n_id, np.int32)
-                lut[ids] = ids
-                owned = lut[inst[y0:y1, x0:x1]]
-                wtr = tr * rasterio.Affine.translation(x0, y0)
+                # the labels themselves masked to this window's parcels, not a relabelled
+                # copy. contourrs needs a C-contiguous source: a box wider than half the tile
+                # (a merged parcel can span it) goes as its full-width rows, a view; a narrow
+                # one is copied, which is small and keeps contourrs off the unused columns.
+                keep = np.zeros(n_id, bool)
+                keep[ids] = True
+                if 2 * (x1 - x0) > W:
+                    lab, mx0, mx1 = inst[y0:y1], x0, x1
+                    wtr = tr * rasterio.Affine.translation(0, y0)
+                else:
+                    lab, mx0, mx1 = np.ascontiguousarray(inst[y0:y1, x0:x1]), 0, x1 - x0
+                    wtr = tr * rasterio.Affine.translation(x0, y0)
                 parts: dict[int, list] = {}
-                for g, v in contourrs.shapes(owned, mask=owned > 0, transform=wtr):
+                shapes = contourrs.shapes(lab, mask=keep_mask(lab, keep, mx0, mx1), transform=wtr)
+                del lab
+                for g, v in shapes:
                     parts.setdefault(int(v), []).append(shapely.geometry.shape(g))
+                del shapes
                 for i in ids:
                     ps = parts.get(int(i))
                     if not ps:
