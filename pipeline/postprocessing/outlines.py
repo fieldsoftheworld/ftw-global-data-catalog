@@ -37,7 +37,14 @@ from rasterio.windows import Window
 from scipy import ndimage as ndi
 
 from context import aux_rasters
-from ownership import SQUARES, load_squares, squares_digest, zone_keeps
+from ownership import (
+    MAX_PARCEL_KM2,
+    SKIP_FACTOR,
+    SQUARES,
+    load_squares,
+    squares_digest,
+    zone_keeps,
+)
 from parcel_stats import keep_mask, parcel_attrs
 from pool_utils import drain, exit_on_failures, retry_io_failures
 from score_levels import class_map
@@ -232,6 +239,8 @@ def _probe(prof: dict, stage: str) -> None:
 
 FP_KEY = b"outline_fingerprint"
 PROVENANCE_KEY = b"outline_provenance"
+#: Parcels not traced for being over SKIP_FACTOR x the area cap; merge sums them per year.
+OVER_CAP_KEY = b"outline_over_cap"
 
 #: The per-tile schema, declared once for empty and non-empty tiles. A schema inferred
 #: from the rows would let the column order and the type of an all-NULL column (slope_mean
@@ -315,7 +324,13 @@ def score_paths(src: Path, names: list[str] | None) -> list[Path]:
 
 
 def fingerprint(
-    src: Path, year: int, core: int, halo: int, simplify_m: float, squares: Path = SQUARES
+    src: Path,
+    year: int,
+    core: int,
+    halo: int,
+    simplify_m: float,
+    squares: Path = SQUARES,
+    max_km2: float = MAX_PARCEL_KM2,
 ) -> str:
     """Identity of the source COG plus every flag that changes the output.
 
@@ -329,7 +344,8 @@ def fingerprint(
 
     OWNERSHIP_RULES, ``SPEC`` (the BoundaryVote method id) and the owned squares are
     included because they decide which parcels a tile keeps, so an ownership change is
-    not resumed onto the previous rule's parquet. The ``"fast"`` entry is the backend,
+    not resumed onto the previous rule's parquet. ``max_km2`` is too: parcels over
+    ``SKIP_FACTOR`` times it are not written. The ``"fast"`` entry is the backend,
     which used to be a flag; it stays so that outlines written before the flag was
     dropped still resume.
     """
@@ -346,7 +362,7 @@ def fingerprint(
         pass
     return json.dumps(
         [ident, year, core, halo, "fast", simplify_m, OWNERSHIP_RULES, SPEC,
-         squares_digest(squares), WINDOWING],
+         squares_digest(squares), WINDOWING, max_km2],
         sort_keys=True,
     )
 
@@ -401,11 +417,14 @@ def process_tile(
     halo: int,
     simplify_m: float = 0.0,
     squares: Path = SQUARES,
+    max_km2: float = MAX_PARCEL_KM2,
 ) -> dict:
     "Run one score COG that is already on local disk and return its profile."
     if not path.is_file():
         raise FileNotFoundError(path)
-    prof = _run_tile(str(path), path.stem, year, out_dir, index, core, halo, simplify_m, squares)
+    prof = _run_tile(
+        str(path), path.stem, year, out_dir, index, core, halo, simplify_m, squares, max_km2
+    )
     prof["t_stage"] = 0.0
     return prof
 
@@ -420,10 +439,11 @@ def _run_tile(
     halo: int,
     simplify_m: float,
     squares: Path = SQUARES,
+    max_km2: float = MAX_PARCEL_KM2,
 ) -> dict:
     from polygons import simplify_coverage
 
-    fp = fingerprint(Path(path), year, core, halo, simplify_m, squares)
+    fp = fingerprint(Path(path), year, core, halo, simplify_m, squares, max_km2)
     owned_squares = load_squares(squares)
     prov = outline_provenance(Path(path), year)
     prof = {
@@ -437,7 +457,10 @@ def _run_tile(
         "t_poly": 0.0,
         "t_simplify": 0.0,
         "windows": 0,
+        "parcels_over_cap": 0,
+        "area_over_cap_m2": 0.0,
     }
+    skip_m2 = SKIP_FACTOR * max_km2 * 1e6
     prof["_sampler"] = _RssSampler()
     t_all = time.perf_counter()
     with rasterio.open(path) as ds:
@@ -487,6 +510,13 @@ def _run_tile(
             for c0, c1, C0, C1 in _windows(W, core, halo):
                 ids = np.nonzero((cnt > 0) & (cy >= r0) & (cy < r1) & (cx >= c0) & (cx < c1))[0]
                 ids = ids[ids > 0]
+                # merge_polygons drops parcels over the cap, so the ones far over it are not
+                # traced; a merged blob can span most of the tile
+                area = cnt[ids] * PX_M2
+                over = area > skip_m2
+                prof["parcels_over_cap"] += int(over.sum())
+                prof["area_over_cap_m2"] += float(area[over].sum())
+                ids = ids[~over]
                 if not len(ids):
                     continue
                 # a merged parcel can reach past this window, so polygonize over all its pixels
@@ -551,7 +581,10 @@ def _run_tile(
 
     t = time.perf_counter()
     out = out_dir / f"{tk}.parquet"
-    meta = {FP_KEY: fp.encode(), PROVENANCE_KEY: json.dumps(prov).encode(), b"geo": GEO_META}
+    over = {"max_km2": max_km2, "skip_over_km2": SKIP_FACTOR * max_km2,
+            "parcels": prof["parcels_over_cap"], "area_m2": prof["area_over_cap_m2"]}
+    meta = {FP_KEY: fp.encode(), PROVENANCE_KEY: json.dumps(prov).encode(), b"geo": GEO_META,
+            OVER_CAP_KEY: json.dumps(over).encode()}
     if rows:
         proj = simplify_coverage(np.array(geoms, dtype=object), simplify_m, label=tk)
         prof["t_simplify"] = time.perf_counter() - t
@@ -644,6 +677,10 @@ def main() -> None:
         help="squares of the run's keep-list tiles (ownership.py squares); the published "
         "vectors used owned_squares_2e.csv",
     )
+    ap.add_argument(
+        "--max-km2", type=float, default=MAX_PARCEL_KM2,
+        help="merge_polygons' --max-km2; parcels over SKIP_FACTOR x this are not traced",
+    )
     ap.add_argument("--force", action="store_true", help="rerun tiles that are already current")
     ap.add_argument("--shard", type=int, default=int(os.environ.get("SLURM_ARRAY_TASK_ID", 0)))
     ap.add_argument(
@@ -683,7 +720,8 @@ def main() -> None:
             for p in paths
             if not is_current(
                 out_dir / f"{p.stem}.parquet",
-                fingerprint(p, a.year, a.core, a.halo, a.simplify_m, a.owned_squares),
+                fingerprint(p, a.year, a.core, a.halo, a.simplify_m, a.owned_squares,
+                            a.max_km2),
             )
         ]
         if n0 != len(paths):
@@ -721,7 +759,7 @@ def main() -> None:
         futs = {
             pool.submit(
                 process_tile, p, a.year, out_dir, index, a.core, a.halo, a.simplify_m,
-                a.owned_squares,
+                a.owned_squares, a.max_km2,
             ): p.stem
             for p in paths
         }
@@ -739,6 +777,7 @@ def main() -> None:
                 a.halo,
                 a.simplify_m,
                 a.owned_squares,
+                a.max_km2,
             ),
             report,
             IO_RETRY_WAIT_S,

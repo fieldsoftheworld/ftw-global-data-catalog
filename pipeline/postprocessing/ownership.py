@@ -31,6 +31,14 @@ from pathlib import Path
 import numpy as np
 from pyproj import Transformer
 
+#: Largest parcel a release keeps, km2: merge_polygons drops anything above its --max-km2
+#: (default this), measured on the simplified geometry.
+MAX_PARCEL_KM2 = 5.0
+#: outlines.py does not trace parcels over SKIP_FACTOR x the cap. Flipped patches merge
+#: into 10-3,600 km2 blobs that cost several GB to trace, and merge would drop them. The
+#: margin leaves every parcel the 5 m simplification could bring under the cap to merge.
+SKIP_FACTOR = 2.0
+
 HERE = Path(__file__).resolve().parent
 SQUARES = HERE / "owned_squares.csv"
 BANDS = "CDEFGHJKLMNPQRSTUVWX"  # 8 degrees each from 80S (X is 12)
