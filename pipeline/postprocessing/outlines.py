@@ -586,6 +586,36 @@ def _run_tile(
     return prof
 
 
+def warm_numba() -> None:
+    """Compile (or load) the numba kernels here, before any worker starts.
+
+    A kernel compiled inside a worker's first window leaves that window's memory resident
+    for the rest of the tile (measured on the global-ftw-2e path, 15TVG: 8.8 GB peak with a
+    cold numba cache, 5.0 GB warm). Compiled in the parent, the cache is on disk and every
+    worker loads it. The inputs have the dtypes of a real tile, so the cached signatures
+    are the ones workers use.
+    """
+    u8 = np.zeros((2, 96, 96), np.uint8)
+    u8[0, 6:44, 6:90], u8[0, 52:90, 6:90], u8[1, 45:51, :] = 200, 190, 230
+    seg, prob = class_map(u8)
+    inst = run_windowed(FTW_2E, seg, prob, pixel_area_m2=PX_M2, core=48, halo=8)
+    aux = {
+        "nod": np.zeros((6, 6), np.uint8),
+        "dem": np.zeros((8, 8), np.float32),
+        "slope": np.zeros((8, 8), np.float32),
+        "water": np.zeros((8, 8), bool),
+        "crops": np.zeros((8, 8), bool),
+    }
+    parcel_attrs(inst, lambda r0, r1: u8[:, r0:r1], aux, int(inst.max()) + 1)
+    # fbp sums labels of whole windows (C-contiguous) and of crops (strided): numba
+    # compiles one signature per memory layout, and the small input above hits one
+    from fbp.core.fast_morph import label_sums  # installed with fbp[fast]
+
+    lab, w = np.zeros((4, 8), np.int32), np.zeros((4, 4), np.float32)
+    label_sums(lab[:, :4], w, 1)
+    label_sums(lab[:, :4].copy(), w, 1)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -686,6 +716,7 @@ def main() -> None:
         elif done % REPORT_EVERY == 0:
             print(f"  {done}/{len(paths)} tiles done", flush=True)
 
+    warm_numba()
     with ProcessPoolExecutor(a.workers, max_tasks_per_child=1, mp_context=MP_CONTEXT) as pool:
         futs = {
             pool.submit(
