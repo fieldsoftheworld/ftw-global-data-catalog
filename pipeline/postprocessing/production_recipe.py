@@ -73,7 +73,7 @@ def configure():
     import fbp
     import fbp.core.postprocess as post
 
-    assert importlib.metadata.version("ftw-fbp") == "0.3.0"
+    assert importlib.metadata.version("ftw-fbp") == "0.4.0"
     assert fbp.FTW_2E.min_mean_field_probability == 0.25
     assert fbp.FTW_2E.fill_holes_px == 0
     assert fbp.FTW_2E.min_area_m2 == 900

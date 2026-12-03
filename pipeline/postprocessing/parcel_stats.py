@@ -1,4 +1,4 @@
-"""Per-parcel sums and the polygonize mask, without whole-strip temporaries.
+"""Per-parcel attributes (via fbp's ``label_stats``) and the polygonize mask.
 
 On a tile where most pixels belong to a parcel (38NLH: four merged regions of 119M-570M
 pixels cover 1.1G of its 1.6G), the numpy versions of these two steps held 7-10 GB on top of the tile's label image: int64
@@ -8,44 +8,29 @@ parcel can stretch over most of the tile. Both steps here give byte-identical re
 """
 
 import numpy as np
-from numba import njit
+from fbp.core.zonal import Stat, label_stats, pack_layers
 
-#: Accumulator rows of ``_strip_sums``, in the order the numpy version summed them.
+#: Rows of the per-strip sums, in the order the numpy version summed them.
 KEYS = ("pf", "pb", "nod1", "nod3", "water", "crops", "slope", "steep", "dem", "y", "x")
 
+# Layers 0-4 of ``pack_aux``; the NaN of a slope without DEM coverage propagates.
+_STATS = (
+    Stat(0, "ge", 1),  # nod1: nodata quarters >= 1
+    Stat(0, "ge", 3),  # nod3
+    Stat(1),  # water
+    Stat(2),  # crops
+    Stat(3),  # slope
+    Stat(3, "gt", 30),  # steep
+    Stat(4),  # dem
+)
 
-@njit(cache=True)
-def _strip_sums(lab, r0, u8, nod, slope, water, crops, dem, cnt, acc):
-    """Add one row strip's pixels to per-label ``cnt`` and ``acc`` (rows as in ``KEYS``).
 
-    Pixels are taken in row-major order and added one at a time in float64, which is what
-    ``np.bincount(idx, weights)`` does over the strip's ``lab[lab > 0]``.
-    """
-    nh, nw = nod.shape
-    ah, aw = dem.shape
-    for i in range(lab.shape[0]):
-        rr = r0 + i
-        qi = min(rr // 16, nh - 1)
-        ai = min(rr // 12, ah - 1)
-        for j in range(lab.shape[1]):
-            k = lab[i, j]
-            if k <= 0:
-                continue
-            q = nod[qi, min(j // 16, nw - 1)]
-            aj = min(j // 12, aw - 1)
-            s = slope[ai, aj]
-            cnt[k] += 1
-            acc[0, k] += u8[0, i, j] / 255.0
-            acc[1, k] += u8[1, i, j] / 255.0
-            acc[2, k] += 1.0 if q >= 1 else 0.0
-            acc[3, k] += 1.0 if q >= 3 else 0.0
-            acc[4, k] += 1.0 if water[ai, aj] else 0.0
-            acc[5, k] += 1.0 if crops[ai, aj] else 0.0
-            acc[6, k] += np.float64(s)
-            acc[7, k] += 1.0 if s > 30 else 0.0
-            acc[8, k] += np.float64(dem[ai, aj])
-            acc[9, k] += rr
-            acc[10, k] += j
+def pack_aux(aux: dict):
+    """The tile's aux rasters as fbp ``label_stats`` layers (nodata on the 1/16 grid)."""
+    return pack_layers(
+        ((aux["nod"], 16), (aux["water"], 12), (aux["crops"], 12), (aux["slope"], 12),
+         (aux["dem"], 12))
+    )
 
 
 def parcel_attrs(inst: np.ndarray, read, aux: dict, n_id: int, rows: int = 2048):
@@ -55,21 +40,21 @@ def parcel_attrs(inst: np.ndarray, read, aux: dict, n_id: int, rows: int = 2048)
     summed on its own and then added to the totals, as before, so the float64 results do not
     depend on how the work is done inside a strip.
     """
+    layers = pack_aux(aux)
     tot = np.zeros((len(KEYS), n_id))
     cnt = np.zeros(n_id)
-    s_acc = np.empty((len(KEYS), n_id))
-    s_cnt = np.empty(n_id, np.int64)
     for r in range(0, inst.shape[0], rows):
         lab = inst[r : r + rows]
         if not lab.any():  # labels are >= 0, so this is "any parcel pixel"
             continue
-        u8 = read(r, r + lab.shape[0])
-        s_acc.fill(0.0)
-        s_cnt.fill(0)
-        _strip_sums(lab, r, u8, aux["nod"], aux["slope"], aux["water"], aux["crops"],
-                    aux["dem"], s_cnt, s_acc)
+        s_cnt, s = label_stats(
+            lab, n_id, fine=read(r, r + lab.shape[0]), fine_div=255.0, layers=layers,
+            stats=_STATS, offset=(r, 0),
+        )
         cnt += s_cnt
-        tot += s_acc
+        # Row sums are exact integers in float64, so adding r per pixel afterwards gives
+        # the same bits as summing tile rows.
+        tot += np.vstack([s[2:11], s[0] + r * s_cnt, s[1]])
     with np.errstate(invalid="ignore", divide="ignore"):
         mean = dict(zip(KEYS, tot / cnt, strict=True))
     attrs = {
