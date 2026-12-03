@@ -1,10 +1,10 @@
-"""Per-parcel attributes (via fbp's ``label_stats``) and the polygonize mask.
+"""Per-parcel attributes, summed by fbp's ``label_stats``.
 
 On a tile where most pixels belong to a parcel (38NLH: four merged regions of 119M-570M
-pixels cover 1.1G of its 1.6G), the numpy versions of these two steps held 7-10 GB on top of the tile's label image: int64
-``nonzero`` coordinates and float64 weights for each ``bincount`` per 2048-row strip, and an
-int64 index copy plus an int32 relabelled copy of a polygonize window, which a merged
-parcel can stretch over most of the tile. Both steps here give byte-identical results.
+pixels cover 1.1G of its 1.6G), the numpy version held 7-10 GB on top of the tile's label
+image: int64 ``nonzero`` coordinates and float64 weights for each ``bincount`` per 2048-row
+strip. ``label_stats`` makes one pass with no per-pixel copies and gives byte-identical
+results.
 """
 
 import numpy as np
@@ -72,17 +72,3 @@ def parcel_attrs(inst: np.ndarray, read, aux: dict, n_id: int, rows: int = 2048)
         "elev_mean": mean["dem"],
     }
     return cnt, mean["y"], mean["x"], attrs
-
-
-def keep_mask(band: np.ndarray, keep: np.ndarray, x0: int, x1: int, rows: int = 512) -> np.ndarray:
-    """``keep[band]`` inside columns ``x0:x1`` and False outside, as a bool array.
-
-    ``band`` is a C-contiguous block of the label image for contourrs (full-width rows of it
-    when a window's parcels span more than half the tile). A plain ``keep[band]`` would first copy the int32 labels to int64
-    indices (8 bytes a pixel); here that copy covers ``rows`` rows at a time. ``band`` values
-    must be ``< len(keep)``.
-    """
-    out = np.zeros(band.shape, bool)
-    for r in range(0, band.shape[0], rows):
-        out[r : r + rows, x0:x1] = np.take(keep, band[r : r + rows, x0:x1], mode="clip")
-    return out

@@ -1,4 +1,4 @@
-"""parcel_stats gives byte-identical results to the numpy code it replaced."""
+"""Parcel attributes and polygons are byte-identical to the numpy code they replaced."""
 
 import sys
 from pathlib import Path
@@ -82,31 +82,12 @@ def test_parcel_attrs_is_byte_identical(seed, rows):
     np.testing.assert_array_equal(attrs["frac_slope_gt30"], steep)
 
 
-def test_band_and_mask_polygonize_like_a_relabelled_window():
-    "A full-width band masked to a window's parcels gives the old window's shapes exactly."
-    inst, _u8, _aux, n = _tile(3)
-    rng = np.random.default_rng(3)
-    ids = np.unique(rng.integers(1, n, 15))
-    y0, y1, x0, x1 = 41, 613, 77, 401
-    lut = np.zeros(n, np.int32)
-    lut[ids] = ids
-    owned = lut[inst[y0:y1, x0:x1]]
-    t_old = (2.5, 0.0, 499980.0 + 2.5 * x0, 0.0, -2.5, 4600020.0 - 2.5 * y0)
-    t_new = (2.5, 0.0, 499980.0, 0.0, -2.5, 4600020.0 - 2.5 * y0)
-    old = contourrs.shapes(owned, mask=owned > 0, transform=t_old)
-    keep = np.zeros(n, bool)
-    keep[ids] = True
-    band = inst[y0:y1]
-    new = contourrs.shapes(band, mask=ps.keep_mask(band, keep, x0, x1, rows=50), transform=t_new)
-    assert len(old) > 10
-    assert new == old
-
-
-def test_copied_narrow_box_polygonizes_like_a_relabelled_window():
-    "The narrow-window path: a contiguous copy of the box, masked, gives the old shapes."
-    inst, _u8, _aux, n = _tile(4)
-    ids = np.array([3, 7, 11, 19, 23])
-    y0, y1, x0, x1 = 5, 333, 120, 260
+@pytest.mark.parametrize(("seed", "box"), [(3, (41, 613, 77, 401)), (4, (5, 333, 120, 260))])
+def test_window_view_with_keep_polygonizes_like_a_relabelled_window(seed, box):
+    "outlines.py traces a view of the window with contourrs keep=: the old shapes exactly."
+    inst, _u8, _aux, n = _tile(seed)
+    ids = np.unique(np.random.default_rng(seed).integers(1, n, 15))
+    y0, y1, x0, x1 = box
     lut = np.zeros(n, np.int32)
     lut[ids] = ids
     owned = lut[inst[y0:y1, x0:x1]]
@@ -114,7 +95,8 @@ def test_copied_narrow_box_polygonizes_like_a_relabelled_window():
     old = contourrs.shapes(owned, mask=owned > 0, transform=t)
     keep = np.zeros(n, bool)
     keep[ids] = True
-    lab = np.ascontiguousarray(inst[y0:y1, x0:x1])
-    new = contourrs.shapes(lab, mask=ps.keep_mask(lab, keep, 0, x1 - x0), transform=t)
+    view = inst[y0:y1, x0:x1]
+    assert not view.flags.c_contiguous
+    new = contourrs.shapes(view, keep=keep, transform=t)
     assert len(old) > 5
     assert new == old

@@ -39,7 +39,7 @@ from scipy import ndimage as ndi
 
 from context import aux_rasters
 from ownership import SQUARES, load_squares, squares_digest, zone_keeps
-from parcel_stats import keep_mask, parcel_attrs
+from parcel_stats import parcel_attrs
 from pool_utils import drain, exit_on_failures, retry_io_failures
 from score_levels import class_map
 
@@ -495,21 +495,14 @@ def _run_tile(
                 y1 = max(sl[i - 1][0].stop for i in ids)
                 x0 = min(sl[i - 1][1].start for i in ids)
                 x1 = max(sl[i - 1][1].stop for i in ids)
-                # the labels themselves masked to this window's parcels, not a relabelled
-                # copy. contourrs needs a C-contiguous source: a box wider than half the tile
-                # (a merged parcel can span it) goes as its full-width rows, a view; a narrow
-                # one is copied, which is small and keeps contourrs off the unused columns.
+                # the labels themselves, a view of this window's box, with only its parcels
+                # traced (contourrs keep=): no relabelled copy, no mask, no contiguous copy
                 keep = np.zeros(n_id, bool)
                 keep[ids] = True
-                if 2 * (x1 - x0) > W:
-                    lab, mx0, mx1 = inst[y0:y1], x0, x1
-                    wtr = tr * rasterio.Affine.translation(0, y0)
-                else:
-                    lab, mx0, mx1 = np.ascontiguousarray(inst[y0:y1, x0:x1]), 0, x1 - x0
-                    wtr = tr * rasterio.Affine.translation(x0, y0)
                 parts: dict[int, list] = {}
-                shapes = contourrs.shapes(lab, mask=keep_mask(lab, keep, mx0, mx1), transform=wtr)
-                del lab
+                shapes = contourrs.shapes(
+                    inst[y0:y1, x0:x1], keep=keep, transform=tr * rasterio.Affine.translation(x0, y0)
+                )
                 for g, v in shapes:
                     parts.setdefault(int(v), []).append(shapely.geometry.shape(g))
                 del shapes
