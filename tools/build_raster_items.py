@@ -162,6 +162,14 @@ _PROJECT = (
 GSD = 2.5
 TILE_SHAPE = [40032, 40032]
 MODEL = "unet_balanced_fp32.onnx"
+# Years re-run with the 2026-11 quarterly model (RAILS inference, pinned numerics);
+# every other year is still the original MODEL. Item-level ftw:model comes from each
+# COG header; this table only drives the collection-level prose.
+MODELS = {2022: "ftw-q-unet-efb3.onnx"}
+
+
+def model_for(year: int | None) -> str:
+    return MODELS.get(year, MODEL) if year is not None else MODEL
 SCALE = 1 / 255
 
 BANDS = [
@@ -189,19 +197,26 @@ BANDS = [
     },
 ]
 
-_BANDS_PROSE = (
-    f"Each COG is {TILE_SHAPE[1]:,} × {TILE_SHAPE[0]:,} pixels at {GSD} m in "
-    "its tile's UTM zone, with two uint8 bands scaled by 1/255: `field` "
-    "(band 1, field-interior probability) and `boundary` (band 2, "
-    "field-boundary probability). No nodata value is declared, so every "
-    "pixel carries a probability. ZSTD-compressed COG layout with "
-    "average-resampled overviews down to 626 px. Produced by the "
-    f"`{MODEL.removesuffix('.onnx')}` FTW model from 16 input bands "
-    "(B04/B03/B02/B08, the model's input order, × quarters Q1–Q4 of the year's "
-    f"[Sentinel-2 quarterly cloudless mosaics]({MOSAICS_URL}), 10 m); each "
-    "COG's GDAL metadata records its four source mosaic tiles "
-    "(`source_items`)."
-)
+
+def bands_prose(year: int | None = None) -> str:
+    if year is None and MODELS:
+        by = ", ".join(f"`{m.removesuffix('.onnx')}` for {y}" for y, m in sorted(MODELS.items()))
+        model = f"`{MODEL.removesuffix('.onnx')}` FTW model ({by})"
+    else:
+        model = f"`{model_for(year).removesuffix('.onnx')}` FTW model"
+    return (
+        f"Each COG is {TILE_SHAPE[1]:,} × {TILE_SHAPE[0]:,} pixels at {GSD} m in "
+        "its tile's UTM zone, with two uint8 bands scaled by 1/255: `field` "
+        "(band 1, field-interior probability) and `boundary` (band 2, "
+        "field-boundary probability). No nodata value is declared, so every "
+        "pixel carries a probability. ZSTD-compressed COG layout with "
+        "average-resampled overviews down to 626 px. Produced by the "
+        f"{model} from 16 input bands "
+        "(B04/B03/B02/B08, the model's input order, × quarters Q1–Q4 of the year's "
+        f"[Sentinel-2 quarterly cloudless mosaics]({MOSAICS_URL}), 10 m); each "
+        "COG's GDAL metadata records its four source mosaic tiles "
+        "(`source_items`)."
+    )
 
 
 def band_table() -> list[str]:
@@ -602,7 +617,7 @@ def build_collection(year: int, stats: dict, extra: dict[str, dict],
             f"({tb:.2f} TB), one per Sentinel-2 MGRS-based tile at "
             f"`{cog_rel_path(year, report)}`, browsable in the "
             f"[data browser]({DATA_BROWSER}). {_PROJECT}\n\n"
-            f"**The rasters.** {_BANDS_PROSE}\n\n"
+            f"**The rasters.** {bands_prose(year)}\n\n"
             f"Each tile's STAC item sits beside its COG and thumbnail; the "
             f"[index manifest]({INDEX_URL}) lists every tile with href, "
             "size, bbox, and per-tile field/boundary/cropland pixel "
@@ -974,6 +989,15 @@ def apply_gdal_env() -> None:
         os.environ.setdefault(key, value)
 
 
+def parse_source_items(tag: str | None) -> list[str] | None:
+    """The COG's ``source_items`` tag: a JSON list (original run) or comma list (2026-11)."""
+    if not tag:
+        return None
+    if tag.lstrip().startswith("["):
+        return json.loads(tag)
+    return [s.strip() for s in tag.split(",") if s.strip()]
+
+
 def read_header(url: str) -> dict:
     """Shape, CRS and transform from one COG's header, over the network."""
     import rasterio
@@ -991,9 +1015,8 @@ def read_header(url: str) -> dict:
             "descriptions": list(ds.descriptions),
             "overviews": list(ds.overviews(1)),
             "model": (ds.tags() or {}).get("model"),
-            "source_items": json.loads(
-                (ds.tags() or {}).get("source_items") or "null"
-            ),
+            "source_items": parse_source_items(
+                (ds.tags() or {}).get("source_items")),
         }
 
 
@@ -1463,7 +1486,7 @@ def year_readme(year: int, stats: dict, extra: dict[str, dict],
         f"Browse it in the [data browser]({DATA_BROWSER}).", "",
         "Data license: [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)", "",
         "## The rasters", "",
-        _BANDS_PROSE, "",
+        bands_prose(year), "",
         *band_table(), "",
         *layout_block(year, report | {"sample_tile": sample}),
         "## Find tiles", "",
@@ -1581,7 +1604,7 @@ def year_agents(year: int, stats: dict, extra: dict[str, dict],
         f"{stats['mean_field_frac']}, max {stats['max_field_frac']}.",
         "- Each COG's GDAL metadata names its four source mosaic tiles "
         f"(`source_items`, mirrored into each item's `ftw:source_items`) "
-        f"and the model (`{MODEL}`).",
+        f"and the model (`{model_for(year)}`).",
         "- Tile origins are not derivable from the tile key (measured: "
         "`01KFS_0_0` starts at (600000, 7700020), `33UUU_0_0` at "
         "(300000, 5900040)). Read `proj:transform` from the item, or the "
@@ -1654,7 +1677,7 @@ def tree_readme(stats: dict[int, dict]) -> str:
         *[f"- [{y}](./{y}/collection.json) — {stats[y]['n']:,} tiles, "
           f"{stats[y]['bytes'] / 1e12:.2f} TB" for y in sorted(stats)], "",
         "## The rasters", "",
-        _BANDS_PROSE, "",
+        bands_prose(), "",
         *band_table(), "",
         "All years share the tile grid, so a tile key names the same ground "
         "in every year and per-pixel year-over-year comparison works tile "
