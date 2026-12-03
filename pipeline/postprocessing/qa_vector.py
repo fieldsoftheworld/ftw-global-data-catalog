@@ -36,6 +36,7 @@ import shapely
 from pyproj import Transformer
 
 sys.path.insert(0, str(Path(__file__).parent))
+from ownership import MAX_PARCEL_KM2
 from sea_filter import SeaFilter
 
 STRIPS = {  # name: (lon0, lon1, lat0, lat1)
@@ -257,7 +258,7 @@ def main() -> None:
                     help="run every check on the release too, not only totals and strips")
     ap.add_argument("--prev-year", type=int)
     ap.add_argument("--prev-root", type=Path)
-    ap.add_argument("--max-km2", type=float, default=5.0)
+    ap.add_argument("--max-km2", type=float, default=MAX_PARCEL_KM2)
     ap.add_argument("--zone-tol", type=float, default=0.15)
     ap.add_argument("--land-polygons", type=Path, default=os.environ.get("FTW_LAND_POLYGONS"))
     ap.add_argument("--sea-per-zone", type=int, default=20000)

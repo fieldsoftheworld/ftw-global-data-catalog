@@ -1,5 +1,6 @@
 """outlines._run_tile end to end on a small synthetic score raster (fbp.run_windowed)."""
 
+import json
 import sys
 from pathlib import Path
 
@@ -22,7 +23,8 @@ def _field(u8, r0, r1, c0, c1):
         u8[0, rs, cs], u8[1, rs, cs] = 10, 240
 
 
-def test_a_field_across_a_window_seam_is_one_parcel(tmp_path, monkeypatch):
+def _two_fields(tmp_path, monkeypatch):
+    "A 160x60 px field across a window seam and a 50x40 px one, as a scored tile."
     h, w = 192, 320
     u8 = np.zeros((2, h, w), np.uint8)
     _field(u8, 60, 120, 60, 220)  # 160 px wide across the core edge at 128, halo 32
@@ -39,6 +41,11 @@ def test_a_field_across_a_window_seam_is_one_parcel(tmp_path, monkeypatch):
     monkeypatch.setattr(ol, "mgrs_square", lambda tr, H, W: (X0, Y0 - H * 2.5, X0 + W * 2.5, Y0))
     out = tmp_path / "out"
     out.mkdir()
+    return src, out
+
+
+def test_a_field_across_a_window_seam_is_one_parcel(tmp_path, monkeypatch):
+    src, out = _two_fields(tmp_path, monkeypatch)
     prof = ol._run_tile(str(src), "31UFS_0_0", 2025, out, tmp_path, 128, 32, 0.0)
     t = pq.read_table(out / "31UFS_0_0.parquet").to_pylist()
     assert prof["parcels"] == 2 and len(t) == 2
@@ -48,6 +55,30 @@ def test_a_field_across_a_window_seam_is_one_parcel(tmp_path, monkeypatch):
     assert all(r["in_utm_zone"] and r["in_mgrs_square"] and not r["claimed"] for r in t)
     assert all(r["frac_crops_ever"] == 1.0 and r["slope_mean"] == 2.0 for r in t)
     assert sorted(r["parcel_id"] for r in t) == [1, 2]
+    over = json.loads(pq.read_schema(out / "31UFS_0_0.parquet").metadata[ol.OVER_CAP_KEY])
+    assert over["parcels"] == 0 and over["max_km2"] == ol.MAX_PARCEL_KM2
+
+
+def test_parcels_over_the_cap_are_not_traced(tmp_path, monkeypatch):
+    "Parcels over SKIP_FACTOR x the merge cap are not traced, only counted."
+    src, out = _two_fields(tmp_path, monkeypatch)
+    # the wide field is ~0.05 km2 (over 2 x 0.02), the small one ~0.01 (traced)
+    prof = ol._run_tile(str(src), "31UFS_0_0", 2025, out, tmp_path, 128, 32, 0.0,
+                        max_km2=0.02)
+    t = pq.read_table(out / "31UFS_0_0.parquet").to_pylist()
+    assert prof["parcels"] == len(t) == 1 and t[0]["area_m2"] < 0.02e6
+    assert prof["parcels_over_cap"] == 1 and prof["area_over_cap_m2"] > 0.04e6
+    over = json.loads(pq.read_schema(out / "31UFS_0_0.parquet").metadata[ol.OVER_CAP_KEY])
+    assert over == {"max_km2": 0.02, "skip_over_km2": 0.04, "parcels": 1,
+                    "area_m2": prof["area_over_cap_m2"]}
+    # a parcel between the cap and 2 x the cap is still traced: merge decides on it
+    prof = ol._run_tile(str(src), "31UFS_0_0", 2025, out, tmp_path, 128, 32, 0.0,
+                        max_km2=0.03)
+    assert prof["parcels"] == 2 and prof["parcels_over_cap"] == 0
+    # the cap is in the fingerprint: outlines written under another cap are not resumed
+    assert ol.fingerprint(src, 2025, 128, 32, 0.0, max_km2=0.03) != ol.fingerprint(
+        src, 2025, 128, 32, 0.0
+    )
 
 
 def test_contourrs_polygons_equal_rasterio_shapes():
