@@ -25,6 +25,7 @@ from fiboa_common import (
     zone_at,
     zone_utm,
 )
+from ownership import MAX_PARCEL_KM2
 from sea_filter import LAND_MIN, SeaFilter
 
 IN_ROOT = Path("merged")
@@ -46,7 +47,7 @@ INPUT_BANDS = "B04/B03/B02/B08"
 #: method is on record in pipeline/README.md.
 SPEC_SUPPLIED = "{spec}, stated with --spec because the run did not record it"
 #: Fallback parcel-area cap when merge's ``_summary.json`` is absent, m2.
-MAX_PARCEL_M2 = 5.0e6
+MAX_PARCEL_M2 = MAX_PARCEL_KM2 * 1e6
 
 
 def require_geo_metadata(src: Path) -> None:

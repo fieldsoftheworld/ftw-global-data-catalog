@@ -389,3 +389,32 @@ def test_spec_override_states_the_known_method_without_claiming_the_run_recorded
     assert f"SPEC_A / {fc.SPEC_SUPPLIED.format(spec=known)}" in details
     recorded = fc.collection_metadata("ftw-s2-2025", 2025, {"spec": "SPEC_A"}, known)
     assert "(SPEC_A)" in recorded["determination:details"]
+
+
+def _over_cap(cwd: Path, tk: str, max_km2: float, parcels: int, area_m2: float) -> None:
+    "Stamp a simplified tile with the outline stage's over-cap count."
+    src = cwd / "simplified/2025" / f"{tk}.parquet"
+    t = pq.read_table(src)
+    md = dict(t.schema.metadata or {})
+    md[mp.OUTLINE_OVER_CAP] = json.dumps(
+        {"max_km2": max_km2, "parcels": parcels, "area_m2": area_m2}
+    ).encode()
+    pq.write_table(t.replace_schema_metadata(md), src)
+
+
+def test_parcels_the_outlines_skipped_over_the_cap_are_in_the_summary(tmp_path):
+    for tk, n in (("31UFS_0_0", 2), ("31UFT_0_0", 1)):
+        _stamped(tmp_path, tk)
+        _over_cap(tmp_path, tk, 5.0, n, n * 7.5e6)
+    r = _run(tmp_path, "--no-aux", *_lists(tmp_path, "31UFS_0_0\n31UFT_0_0\n"))
+    assert r.returncode == 0, r.stderr
+    assert _summary(tmp_path)["outline_skipped_over_cap"] == {
+        "parcels": 3, "km2": 22.5, "over_km2": 10.0
+    }
+
+
+def test_outlines_skipped_under_another_cap_stop_the_merge(tmp_path):
+    _stamped(tmp_path, "31UFS_0_0")
+    _over_cap(tmp_path, "31UFS_0_0", 10.0, 1, 12e6)
+    r = _run(tmp_path, "--no-aux", *_lists(tmp_path, "31UFS_0_0\n"))
+    assert r.returncode != 0 and "--max-km2 5.0" in r.stderr

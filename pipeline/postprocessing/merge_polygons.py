@@ -15,6 +15,7 @@ import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).parent))
 from fiboa_common import SPEC_UNRECORDED
+from ownership import MAX_PARCEL_KM2, SKIP_FACTOR
 
 IN_ROOT = Path("simplified")
 AUX_ROOT = Path("aux")
@@ -48,6 +49,7 @@ def keep_filter(max_km2: float, max_frac_water: float = MAX_FRAC_WATER) -> str:
 FP_KEY = b"merge_fingerprint"
 #: Set by outlines.py; carried through simplify's schema-metadata copy.
 OUTLINE_PROVENANCE = b"outline_provenance"
+OUTLINE_OVER_CAP = b"outline_over_cap"
 
 
 def read_tiles(path: Path) -> set[str]:
@@ -193,6 +195,30 @@ def provenance(files: list[Path]) -> dict:
     return {}
 
 
+def over_cap(files: list[Path], max_km2: float) -> tuple[int, float]:
+    """``(parcels, km2)`` the outline stage did not trace for being far over the area cap.
+
+    outlines.py skips parcels over ``SKIP_FACTOR`` x the cap, so they are counted from
+    each tile's stamp rather than from rows. A tile stamped with a different cap stops the
+    merge: a larger one would have dropped parcels this merge keeps, and a smaller one
+    would hide them from the totals.
+    """
+    n, km2 = 0, 0.0
+    for p in files:
+        raw = _metadata(p).get(OUTLINE_OVER_CAP)
+        if not raw:
+            continue
+        d = json.loads(raw)
+        if float(d["max_km2"]) != max_km2:
+            raise SystemExit(
+                f"{p.name}: outlines skipped parcels over {d['max_km2']} km2, but this merge "
+                f"caps at {max_km2} km2; rerun the outlines with --max-km2 {max_km2}"
+            )
+        n += int(d["parcels"])
+        km2 += float(d["area_m2"]) / 1e6
+    return n, km2
+
+
 def outline_specs(files: list[Path]) -> tuple[set[str], int]:
     """``(method ids the outline stage stamped, tiles carrying no readable id)``.
 
@@ -240,7 +266,7 @@ def main() -> None:
     ap.add_argument("--no-cross-zone", action="store_true",
                     help="skip cross_zone_seams.py (claimed parcels keep the next zone's piece)")
     ap.add_argument("--force", action="store_true", help="rewrite zones that are already current")
-    ap.add_argument("--max-km2", type=float, default=5.0)
+    ap.add_argument("--max-km2", type=float, default=MAX_PARCEL_KM2)
     ap.add_argument(
         "--max-frac-water",
         type=float,
@@ -289,6 +315,7 @@ def main() -> None:
         "spec": None,
         "specs": [],
         "tiles_unrecorded_spec": 0,
+        "outline_skipped_over_cap": {"parcels": 0, "km2": 0.0, "over_km2": None},
         "allow_missing": bool(a.allow_missing),
         "missing": gaps,
         "tiles_expected": len(expected - empty),
@@ -313,6 +340,10 @@ def main() -> None:
             specs, unrecorded = outline_specs(files)
             summary["specs"] = sorted(set(summary["specs"]) | specs)
             summary["tiles_unrecorded_spec"] += unrecorded
+            n_over, km2_over = over_cap(files, a.max_km2)
+            summary["outline_skipped_over_cap"]["parcels"] += n_over
+            summary["outline_skipped_over_cap"]["km2"] += km2_over
+            summary["outline_skipped_over_cap"]["over_km2"] = SKIP_FACTOR * a.max_km2
             axf = aux_files(aux, tiles)
             if aux and axf:
                 check_aux_unique(con, axf)
