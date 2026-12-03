@@ -1,0 +1,14 @@
+{
+ "patched": "/projects/bjey/isaaccorley/ftw-rails-inference/debug/19KGP/19KGP_0_0_2017_Q3_B08_nodata-patched.tif",
+ "sha256": "e4a7e27ba493f3875b70d8eb12c92a06d5a56b96039ec262390805e9fab0d13a",
+ "size": 169309439,
+ "bad_blocks": [
+  [
+   8192,
+   3328,
+   256,
+   256
+  ]
+ ],
+ "source_sha256": "ff5eda660747697b90ddedf0390880164ddd307e56efaabc724632af53f52305"
+}
